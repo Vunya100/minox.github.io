@@ -1,1 +1,1386 @@
-123qqwweq
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minox - ванильный Minecraft сервер 26.2</title>
+  <meta name="description" content="Minox - ванильное выживание с приватами ProtectionStones, домами, /rtp, /tpa и ивентами. Полёт в Энде ограничен 1000 блоками. IP: minox.mineserver.xyz. Версия 26.2.">
+  <meta name="theme-color" content="#071226">
+  <meta property="og:title" content="Minox - ванильный Minecraft сервер 26.2">
+  <meta property="og:description" content="Ванильное выживание с характером. Приваты, дома, удобные команды и ивенты. Полёт в Энде ограничен 1000 блоками. IP: minox.mineserver.xyz.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css?v=1.10">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#home">Перейти к содержимому</a>
+
+  <div class="bg" aria-hidden="true">
+    <span class="bg-grid"></span>
+    <span class="bg-glow bg-glow-1"></span>
+    <span class="bg-glow bg-glow-2"></span>
+    <span class="bg-glow bg-glow-3"></span>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="sidebar">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a class="brand" href="#home" aria-label="Minox - на главную">
+        <span class="brand-name">MIN<span>OX</span></span>
+      </a>
+
+      <nav class="topnav" aria-label="Быстрая навигация">
+        <a href="#join">Как начать</a>
+        <a href="#rules">Правила</a>
+        <a href="#donate">Донат</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Навигация по сайту" aria-hidden="true" inert>
+    <div class="sidebar-head">
+      <a class="brand" href="#home" aria-label="Minox - на главную">
+        <span class="brand-name">MIN<span>OX</span></span>
+      </a>
+      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Закрыть меню">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="sidebar-label">Навигация</div>
+    <nav class="side-nav" aria-label="Основные разделы">
+      <a class="side-link is-active" href="#home"><span class="side-idx">01</span>Главная</a>
+      <a class="side-link" href="#join"><span class="side-idx">02</span>Как начать</a>
+      <a class="side-link" href="#rules"><span class="side-idx">03</span>Правила</a>
+      <div class="side-sub">
+        <a href="#rules-op">1.0 Общие правила</a>
+        <a href="#rules-check">2.0 Проверки</a>
+        <a href="#rules-chat">3.0 Чат</a>
+      </div>
+      <a class="side-link" href="#donate"><span class="side-idx">04</span>Донат</a>
+      <div class="side-sub">
+        <a href="#donate">Статусы и команды</a>
+        <a href="#points">Ивенты и баллы</a>
+      </div>
+      <button class="side-link side-link-btn" type="button" data-policy-open="top">
+        <span class="side-idx">05</span>Документы
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <span class="sidebar-foot-label">IP сервера</span>
+      <button class="sidebar-ip" type="button" data-copy="minox.mineserver.xyz" aria-label="Скопировать IP minox.mineserver.xyz">
+        <span>minox.mineserver.xyz</span>
+        <span class="copy-mark" aria-hidden="true">+</span>
+      </button>
+      <div class="sidebar-meta">
+        <span>Версия 26.2</span>
+        <span class="sidebar-dot"></span>
+        <span>Ванильное выживание</span>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="kicker reveal">
+            <span class="kicker-dot"></span>
+            Ванильное выживание с характером
+          </div>
+          <h1 class="hero-title reveal">MINOX</h1>
+          <div class="hero-meta reveal">
+            <span class="pill pill-accent">Версия 26.2</span>
+            <span class="pill">Без гриферства</span>
+          </div>
+          <p class="hero-lead reveal">
+            Чистое выживание, дружное сообщество и механики, которые делают каждую сессию интереснее.
+            Стройте, исследуйте и возвращайтесь домой командой <code>/home</code>.
+          </p>
+
+          <div class="ip-box reveal">
+            <div class="ip-info">
+              <span class="ip-label">IP сервера</span>
+              <strong class="ip-value">minox.mineserver.xyz</strong>
+            </div>
+            <button class="btn btn-copy" type="button" data-copy="minox.mineserver.xyz">
+              <span data-copy-label>Копировать</span>
+            </button>
+          </div>
+
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#join">Как начать играть</a>
+            <a class="btn btn-ghost" href="#rules">Правила сервера</a>
+          </div>
+
+          <ul class="hero-features reveal">
+            <li>Головы игроков</li>
+            <li>Элитры в Энде отключены</li>
+            <li>/home /rtp /tpa</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="server-card" id="serverCard" data-status="checking">
+            <div class="server-card-head">
+              <div class="server-identity">
+                <span class="server-mark" aria-hidden="true">M</span>
+                <div class="server-name">
+                  <strong>Minox</strong>
+                  <span>Ванильное выживание</span>
+                </div>
+              </div>
+              <button class="refresh-btn" id="refreshStatus" type="button" aria-label="Обновить статус сервера">
+                <span aria-hidden="true">&#8635;</span>
+              </button>
+            </div>
+
+            <div class="status-row" role="status" aria-live="polite">
+              <span class="status-dot is-checking" id="statusDot"></span>
+              <span class="status-text" id="statusText">Проверяем статус</span>
+              <span class="status-time" id="statusUpdated"></span>
+            </div>
+            <noscript>
+              <p class="noscript-note">Для проверки онлайн-статуса включите JavaScript. IP сервера: minox.mineserver.xyz</p>
+            </noscript>
+
+            <div class="online-metric">
+              <strong class="online-number" id="onlineCount">-</strong>
+              <span class="online-max">/ <span id="onlineMax">-</span></span>
+              <span class="online-caption" id="onlineCaption">игроков онлайн</span>
+            </div>
+            <div class="online-bar" aria-hidden="true"><span id="onlineBar"></span></div>
+
+            <div class="players">
+              <div class="players-head">
+                <span class="players-title">Игроки онлайн</span>
+                <span class="players-count" id="playersCount">-</span>
+              </div>
+              <ul class="player-list" id="playerList" aria-live="polite">
+                <li class="player-empty">Загружаем список...</li>
+              </ul>
+            </div>
+
+            <div class="server-facts">
+              <div class="fact">
+                <span>Версия</span>
+                <strong>26.2</strong>
+              </div>
+              <div class="fact">
+                <span>Адрес</span>
+                <button type="button" data-copy="minox.mineserver.xyz" aria-label="Скопировать IP minox.mineserver.xyz">minox.mineserver.xyz</button>
+              </div>
+            </div>
+
+            <div class="motd" id="serverMotd">Подключитесь к серверу, чтобы начать выживание.</div>
+
+            <div class="card-foot">
+              <span>Статус обновляется автоматически</span>
+              <a href="#join">Инструкция <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-hint" href="#join">
+        <span>Листайте вниз</span>
+      </a>
+    </section>
+
+    <section class="section" id="join">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Подключение</span>
+          <h2>Начать играть просто</h2>
+          <p>Понадобится Minecraft версии 26.2 и несколько секунд, чтобы добавить сервер в список.</p>
+        </div>
+
+        <div class="join-panel reveal">
+          <div class="join-steps">
+            <div class="step">
+              <span class="step-num">01</span>
+              <div>
+                <h3>Запустите Minecraft 26.2</h3>
+                <p>Откройте игру и перейдите в раздел многопользовательской игры.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">02</span>
+              <div>
+                <h3>Добавьте сервер</h3>
+                <p>Укажите адрес <code>minox.mineserver.xyz</code> и любое удобное название.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">03</span>
+              <div>
+                <h3>Подключитесь и играйте</h3>
+                <p>Войдите на сервер, прочитайте правила и начинайте своё выживание.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="join-card" aria-label="Быстрое подключение к серверу">
+            <span class="join-badge">Быстрое подключение</span>
+            <span class="join-label">IP сервера</span>
+            <strong class="join-ip">minox.mineserver.xyz</strong>
+            <button class="btn btn-primary btn-wide" type="button" data-copy="minox.mineserver.xyz">
+              <span data-copy-label>Скопировать IP</span>
+            </button>
+            <div class="join-meta">
+              <span>Версия</span>
+              <strong>26.2</strong>
+            </div>
+            <p class="join-note">Перед первым входом ознакомьтесь с правилами. Это поможет избежать блокировок и сохранить хорошую атмосферу.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rules" data-level="1">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Правила</span>
+          <h2>Правила сервера Minox</h2>
+          <p>Правила действуют для всех игроков без исключений. Разделы: 1.0 общие правила, 2.0 проверки, 3.0 чат. Нумерация совпадает с пунктами в игровых наказаниях и шаблонах плагинов.</p>
+        </div>
+
+        <div class="rules-note reveal">
+          <strong>Важно.</strong> Незнание правил не освобождает от ответственности. Наказания назначаются строго по пунктам, могут корректироваться с учётом обстоятельств, итоговое решение принимает администрация.
+        </div>
+
+        <div class="rules-shell">
+          <div class="rules-toolbar">
+            <div class="level-control">
+              <span class="level-label">Наказание за</span>
+              <div class="level-switch" role="group" aria-label="Количество нарушений">
+                <button class="level-btn is-active" type="button" data-level="1" aria-pressed="true">1</button>
+                <button class="level-btn" type="button" data-level="2" aria-pressed="false">2</button>
+                <button class="level-btn" type="button" data-level="3" aria-pressed="false">3</button>
+              </div>
+              <span class="level-word">нарушение</span>
+            </div>
+            <span class="rules-hint">Переключатель меняет наказание во всех таблицах</span>
+            <button class="btn btn-ghost btn-small needs-js" id="toggleAllRules" type="button">Свернуть все</button>
+          </div>
+          <div id="rulesLive" class="sr-only" aria-live="polite"></div>
+
+          <article class="rule-section" id="rules-op">
+            <h3 class="rule-title">
+              <button class="rule-toggle" type="button" aria-expanded="true" aria-controls="rules-op-panel">
+                <span class="rule-code">1.0</span>
+                <span class="rule-heading"><strong>Общие правила</strong><small>22 правила</small></span>
+                <span class="rule-chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="rules-collapse" id="rules-op-panel">
+              <div class="rules-collapse-inner">
+                <table class="rule-table">
+                  <caption class="sr-only">Общие правила сервера Minox</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Пункт</th>
+                      <th scope="col">Правило</th>
+                      <th scope="col" data-punish-head>Наказание - 1-е нарушение</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="rule-id">1.1</td>
+                      <td class="rule-text">Не использовать читы, макросы и стороннее ПО, дающее преимущество.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Бан на 30 дней.</span>
+                        <span class="punish" data-level="2">Бан на 90 дней.</span>
+                        <span class="punish" data-level="3">Бессрочный бан.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.2</td>
+                      <td class="rule-text">Не использовать баги сервера в свою пользу.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Предупреждение и откат изменений.</span>
+                        <span class="punish" data-level="2">Бан на 14 дней.</span>
+                        <span class="punish" data-level="3">Бан на 30 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.3</td>
+                      <td class="rule-text">Не дублировать предметы и ресурсы.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Изъятие предметов и предупреждение.</span>
+                        <span class="punish" data-level="2">Бан на 14 дней.</span>
+                        <span class="punish" data-level="3">Бессрочный бан.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.4</td>
+                      <td class="rule-text">Не гриферить, не красть и не присваивать чужое имущество, в том числе на территории чужих приватов ProtectionStones.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Откат изменений и предупреждение.</span>
+                        <span class="punish" data-level="2">Бан на 14 дней.</span>
+                        <span class="punish" data-level="3">Бессрочный бан.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.5</td>
+                      <td class="rule-text">Не портить мир лишними и ненужными постройками.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Предупреждение и снос построек.</span>
+                        <span class="punish" data-level="2">Бан на 7 дней.</span>
+                        <span class="punish" data-level="3">Бан на 14 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.6</td>
+                      <td class="rule-text">Не возводить постройки вплотную к спавну.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Предупреждение и перенос постройки.</span>
+                        <span class="punish" data-level="2">Бан на 7 дней.</span>
+                        <span class="punish" data-level="3">Бан на 14 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.7</td>
+                      <td class="rule-text">Не мешать другим игрокам играть, в том числе умышленно (фрикство).</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 6 часов.</span>
+                        <span class="punish" data-level="2">Бан на 3 дня.</span>
+                        <span class="punish" data-level="3">Бан на 14 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.8</td>
+                      <td class="rule-text">Не присваивать ресурсы, полученные в ходе ПВП: по умолчанию они подлежат возврату владельцам.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Требование вернуть ресурсы и предупреждение.</span>
+                        <span class="punish" data-level="2">Бан на 3 дня.</span>
+                        <span class="punish" data-level="3">Бан на 14 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.9</td>
+                      <td class="rule-text">Не обманывать игроков и администрацию.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 6 часов.</span>
+                        <span class="punish" data-level="2">Бан на 3 дня.</span>
+                        <span class="punish" data-level="3">Бан на 14 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.10</td>
+                      <td class="rule-text">Не вымогать у администрации ресурсы, действия или преимущества перед игроками.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 12 часов.</span>
+                        <span class="punish" data-level="2">Бан на 7 дней.</span>
+                        <span class="punish" data-level="3">Бан на 30 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.11</td>
+                      <td class="rule-text">Не вынуждать игроков нарушать правила сервера.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Бан на 3 дня.</span>
+                        <span class="punish" data-level="2">Бан на 14 дней.</span>
+                        <span class="punish" data-level="3">Бан на 30 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.12</td>
+                      <td class="rule-text">Не организовывать неофициальные розыгрыши и казуальные игры без одобрения администрации.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 6 часов.</span>
+                        <span class="punish" data-level="2">Бан на 3 дня.</span>
+                        <span class="punish" data-level="3">Бан на 7 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.13</td>
+                      <td class="rule-text">Не проводить неофициальные ивенты и раздачи без одобрения администрации.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Бан на 3 дня.</span>
+                        <span class="punish" data-level="2">Бан на 7 дней.</span>
+                        <span class="punish" data-level="3">Бан на 14 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.14</td>
+                      <td class="rule-text">Не создавать помехи на ивентах.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 6 часов.</span>
+                        <span class="punish" data-level="2">Бан на 3 дня.</span>
+                        <span class="punish" data-level="3">Бан на 7 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.15</td>
+                      <td class="rule-text">Не создавать помехи администрации и не отвлекать её без необходимости.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 12 часов.</span>
+                        <span class="punish" data-level="2">Бан на 3 дня.</span>
+                        <span class="punish" data-level="3">Бан на 7 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.16</td>
+                      <td class="rule-text">Не засорять репорты бессмысленными вопросами.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 3 часа.</span>
+                        <span class="punish" data-level="2">Мут на 12 часов.</span>
+                        <span class="punish" data-level="3">Мут на 24 часа.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.17</td>
+                      <td class="rule-text">Не отказываться от осмотра сундуков и инвентаря по требованию администрации.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Бан на 7 дней.</span>
+                        <span class="punish" data-level="2">Бан на 30 дней.</span>
+                        <span class="punish" data-level="3">Бессрочный бан.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.18</td>
+                      <td class="rule-text">Не выдавать себя за администрацию, в том числе через никнейм.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Смена никнейма и предупреждение.</span>
+                        <span class="punish" data-level="2">Бан на 7 дней.</span>
+                        <span class="punish" data-level="3">Бан на 30 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.19</td>
+                      <td class="rule-text">Не обходить бан и другие ограничения.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Продление текущего бана на 30 дней.</span>
+                        <span class="punish" data-level="2">Бессрочный бан.</span>
+                        <span class="punish" data-level="3">Бессрочный бан с блокировкой по IP.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.20</td>
+                      <td class="rule-text">Не распространять личные данные игроков и администрации.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 24 часа.</span>
+                        <span class="punish" data-level="2">Бан на 30 дней.</span>
+                        <span class="punish" data-level="3">Бессрочный бан.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.21</td>
+                      <td class="rule-text">Не совершать действия сексуального характера в отношении других игроков.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 24 часа.</span>
+                        <span class="punish" data-level="2">Бан на 30 дней.</span>
+                        <span class="punish" data-level="3">Бессрочный бан.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">1.22</td>
+                      <td class="rule-text">Не злоупотреблять донатом: не требовать за статус особых условий, не давить на игроков и не использовать донат для обхода правил.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Предупреждение.</span>
+                        <span class="punish" data-level="2">Мут на 24 часа.</span>
+                        <span class="punish" data-level="3">Бан на 30 дней.</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="rule-section" id="rules-check" data-default-collapsed>
+            <h3 class="rule-title">
+              <button class="rule-toggle" type="button" aria-expanded="false" aria-controls="rules-check-panel">
+                <span class="rule-code">2.0</span>
+                <span class="rule-heading"><strong>Правила проверки</strong><small>5 правил</small></span>
+                <span class="rule-chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="rules-collapse" id="rules-check-panel">
+              <div class="rules-collapse-inner">
+                <table class="rule-table">
+                  <caption class="sr-only">Правила проверки сервера Minox</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Пункт</th>
+                      <th scope="col">Правило</th>
+                      <th scope="col" data-punish-head>Наказание - 1-е нарушение</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="rule-id">2.1</td>
+                      <td class="rule-text">Проверка проводится только через AnyDesk. Не использовать для проверки сторонние программы.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Предупреждение.</span>
+                        <span class="punish" data-level="2">Бан на 7 дней.</span>
+                        <span class="punish" data-level="3">Бан на 30 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">2.2</td>
+                      <td class="rule-text">Не оскорблять администратора, вызвавшего на проверку.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 3 часа.</span>
+                        <span class="punish" data-level="2">Мут на 24 часа.</span>
+                        <span class="punish" data-level="3">Бан на 7 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">2.3</td>
+                      <td class="rule-text">Не отказываться от прохождения проверки по требованию администрации: отказ влечёт бессрочный бан, добровольное признание сокращает срок до 14 дней.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Бессрочный бан; при добровольном признании - 14 дней.</span>
+                        <span class="punish" data-level="2">Бессрочный бан без сокращения.</span>
+                        <span class="punish" data-level="3">Бессрочный бан и блокировка по IP.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">2.4</td>
+                      <td class="rule-text">Не передавать ресурсы другим игрокам при риске блокировки.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Изъятие переданных ресурсов и предупреждение.</span>
+                        <span class="punish" data-level="2">Бан на 7 дней.</span>
+                        <span class="punish" data-level="3">Бан на 30 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">2.5</td>
+                      <td class="rule-text">Не создавать помехи при проведении проверки.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Бан на 3 дня.</span>
+                        <span class="punish" data-level="2">Бан на 14 дней.</span>
+                        <span class="punish" data-level="3">Бан на 30 дней.</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="rule-section" id="rules-chat" data-default-collapsed>
+            <h3 class="rule-title">
+              <button class="rule-toggle" type="button" aria-expanded="false" aria-controls="rules-chat-panel">
+                <span class="rule-code">3.0</span>
+                <span class="rule-heading"><strong>Правила чата</strong><small>8 правил</small></span>
+                <span class="rule-chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="rules-collapse" id="rules-chat-panel">
+              <div class="rules-collapse-inner">
+                <table class="rule-table">
+                  <caption class="sr-only">Правила чата сервера Minox</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Пункт</th>
+                      <th scope="col">Правило</th>
+                      <th scope="col" data-punish-head>Наказание - 1-е нарушение</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="rule-id">3.1</td>
+                      <td class="rule-text">Не спамить и не писать капсом.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 3 часа.</span>
+                        <span class="punish" data-level="2">Мут на 12 часов.</span>
+                        <span class="punish" data-level="3">Мут на 24 часа.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">3.2</td>
+                      <td class="rule-text">Не флудить.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 1 час.</span>
+                        <span class="punish" data-level="2">Мут на 6 часов.</span>
+                        <span class="punish" data-level="3">Мут на 24 часа.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">3.3</td>
+                      <td class="rule-text">Не рекламировать другие проекты, ПО и читы.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Бан на 1 день.</span>
+                        <span class="punish" data-level="2">Бан на 7 дней.</span>
+                        <span class="punish" data-level="3">Бессрочный бан.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">3.4</td>
+                      <td class="rule-text">Не распространять личные данные игроков и администрации.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 24 часа.</span>
+                        <span class="punish" data-level="2">Бан на 14 дней.</span>
+                        <span class="punish" data-level="3">Бессрочный бан.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">3.5</td>
+                      <td class="rule-text">Не оскорблять игроков, сервер и администрацию.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 6 часов.</span>
+                        <span class="punish" data-level="2">Бан на 3 дня.</span>
+                        <span class="punish" data-level="3">Бан на 14 дней.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">3.6</td>
+                      <td class="rule-text">Не задавать бессмысленные вопросы игрокам и администрации три и более раза.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 1 час.</span>
+                        <span class="punish" data-level="2">Мут на 6 часов.</span>
+                        <span class="punish" data-level="3">Мут на 24 часа.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">3.7</td>
+                      <td class="rule-text">Не провоцировать игроков на нарушение правил чата.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 3 часа.</span>
+                        <span class="punish" data-level="2">Мут на 12 часов.</span>
+                        <span class="punish" data-level="3">Бан на 3 дня.</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="rule-id">3.8</td>
+                      <td class="rule-text">Не обманывать игроков в чате.</td>
+                      <td class="rule-punish" data-label="Наказание">
+                        <span class="punish" data-level="1">Мут на 6 часов.</span>
+                        <span class="punish" data-level="2">Бан на 3 дня.</span>
+                        <span class="punish" data-level="3">Бан на 7 дней.</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="rules-footnote reveal">
+          <span class="footnote-mark">i</span>
+          Наказания указаны для первого, второго и третьего нарушения. Сроки могут быть изменены администрацией с учётом обстоятельств.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="donate">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Донат</span>
+          <h2>Донат и баллы</h2>
+          <p>Статусы, команды, ивенты, баллы и пороги повышения. Документы открываются в отдельном окне.</p>
+        </div>
+
+        <div class="tabs reveal">
+          <div class="tabs-bar">
+            <div class="tablist" role="tablist" aria-label="Разделы информации">
+              <button class="tab-btn is-active" id="tab-donate" type="button" role="tab" aria-selected="true" aria-controls="donate-panel" tabindex="0" data-tab="donate">
+                <span class="tab-icon" aria-hidden="true">+</span>
+                <span>Донат</span>
+              </button>
+            </div>
+            <button class="tabs-docs" type="button" data-policy-open="top" aria-haspopup="dialog">
+              <span class="tabs-docs-mark" aria-hidden="true">i</span>
+              Документы
+            </button>
+          </div>
+
+          <div class="tab-panel" id="donate-panel" role="tabpanel" aria-labelledby="tab-donate" tabindex="0" data-panel="donate">
+            <div class="panel-head">
+              <span class="eyebrow">Статусы</span>
+              <h3>Статусы и новые команды</h3>
+              <p>Повышение статуса происходит за баллы, полученные на ивентах. На сайте нет продаж и платежей.</p>
+            </div>
+            <div class="table-card reveal">
+              <div class="table-card-head">
+                <div>
+                  <span class="table-kicker">Возможности</span>
+                  <h3>Ранги сервера</h3>
+                </div>
+                <span class="pill">Без платежей</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table rank-table">
+                  <caption class="sr-only">Донат-статусы и доступные команды на сервере Minox</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Статус</th>
+                      <th scope="col">Команды и возможности</th>
+                      <th scope="col">Как получить</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Статус"><span class="rank-badge rank-player">Игрок</span></td>
+                      <td data-label="Возможности">
+                        <span class="cmd">/sethome</span>
+                        <span class="cmd">/home</span>
+                        <span class="cmd">/rtp</span>
+                        <span class="cmd">/tpa</span>
+                        <span class="cmd">/tpaccept</span>
+                        <span class="cmd">/tpdeny</span>
+                        <span class="cmd">/ps</span>
+                        <span class="cmd">/report</span>
+                      </td>
+                      <td data-label="Как получить">Стартовый статус</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Статус"><span class="rank-badge rank-plus">Игрок+</span></td>
+                      <td data-label="Возможности"><span class="cmd">/feed</span></td>
+                      <td data-label="Как получить">15 баллов</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Статус"><span class="rank-badge rank-pro">Про</span></td>
+                      <td data-label="Возможности">
+                        <span class="cmd">/feed</span>
+                        <span class="cmd">/heal</span>
+                      </td>
+                      <td data-label="Как получить">25 баллов</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Статус"><span class="rank-badge rank-proplus">Про+</span></td>
+                      <td data-label="Возможности">
+                        <span class="cmd">/fly</span>
+                        <span class="cmd">/feed</span>
+                        <span class="cmd">/heal</span>
+                      </td>
+                      <td data-label="Как получить">35 баллов</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Статус"><span class="rank-badge rank-admin">Админ</span></td>
+                      <td data-label="Возможности">
+                        <span class="cmd">ban</span>
+                        <span class="cmd">mute</span>
+                        <span class="cmd">warn</span>
+                        <span class="cmd">kick</span>
+                        <span class="cmd-text">просмотр инвентаря, выдача доната и другие служебные команды</span>
+                      </td>
+                      <td data-label="Как получить">Служебный статус</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Статус"><span class="rank-badge rank-owner">Владелец</span></td>
+                      <td data-label="Возможности">
+                        <span class="cmd">/op</span>
+                        <span class="cmd-text">и все служебные возможности</span>
+                      </td>
+                      <td data-label="Как получить">Служебный статус</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">Базовые команды /sethome, /home, /rtp, /tpa, /tpaccept, /tpdeny, /ps и /report доступны всем игрокам. Дома: 5 в обычном мире, 2 в Нижнем, 1 в Краю. Админ и Владелец - служебные статусы: они не выдаются за баллы и не продаются.</p>
+            </div>
+
+            <div id="points">
+              <div class="panel-head panel-head-gap">
+                <span class="eyebrow">Ивенты и баллы</span>
+                <h3>Ивенты, баллы и повышение</h3>
+                <p>Баллы начисляются за участие в ивентах. Микоин - ивентовая игровая валюта сервера.</p>
+              </div>
+              <div class="points-grid">
+                <div class="table-card reveal">
+                  <div class="table-card-head">
+                    <div>
+                      <span class="table-kicker">Начисления</span>
+                      <h3>Баллы за активности</h3>
+                    </div>
+                  </div>
+                  <div class="table-scroll">
+                    <table class="data-table points-table">
+                      <caption class="sr-only">Начисление баллов за ивенты на сервере Minox</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Активность</th>
+                          <th scope="col">Баллы</th>
+                          <th scope="col">Бонус</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td data-label="Активность">Раздачи</td>
+                          <td data-label="Баллы"><span class="points-badge">+1</span></td>
+                          <td data-label="Бонус">Без привата</td>
+                        </tr>
+                        <tr>
+                          <td data-label="Активность">Ивент "Сплиф"</td>
+                          <td data-label="Баллы"><span class="points-badge">+2</span></td>
+                          <td data-label="Бонус">Приват 64 радиуса</td>
+                        </tr>
+                        <tr>
+                          <td data-label="Активность">Ивент "Прятки" - проигрыш</td>
+                          <td data-label="Баллы"><span class="points-badge">+1</span></td>
+                          <td data-label="Бонус">Приват 64 радиуса</td>
+                        </tr>
+                        <tr>
+                          <td data-label="Активность">Ивент "Прятки" - победа</td>
+                          <td data-label="Баллы"><span class="points-badge">+3</span></td>
+                          <td data-label="Бонус">Приват 64 радиуса</td>
+                        </tr>
+                        <tr>
+                          <td data-label="Активность">Неофициальные ивенты</td>
+                          <td data-label="Баллы"><span class="points-badge">+1</span></td>
+                          <td data-label="Бонус">Без привата</td>
+                        </tr>
+                        <tr>
+                          <td data-label="Активность">Прочие ивенты</td>
+                          <td data-label="Баллы"><span class="points-badge">+2</span></td>
+                          <td data-label="Бонус">Приват 64 радиуса</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <aside class="thresholds-card reveal" aria-label="Пороги повышения статуса">
+                  <span class="eyebrow">Повышение</span>
+                  <h3>Путь статуса</h3>
+                  <div class="threshold-list">
+                    <div class="threshold">
+                      <div class="threshold-top">
+                        <span>Игрок</span>
+                        <span class="threshold-arrow" aria-hidden="true">&rarr;</span>
+                        <span class="threshold-next">Игрок+</span>
+                      </div>
+                      <strong>15 <small>баллов</small></strong>
+                    </div>
+                    <div class="threshold">
+                      <div class="threshold-top">
+                        <span>Игрок+</span>
+                        <span class="threshold-arrow" aria-hidden="true">&rarr;</span>
+                        <span class="threshold-next">Про</span>
+                      </div>
+                      <strong>25 <small>баллов</small></strong>
+                    </div>
+                    <div class="threshold">
+                      <div class="threshold-top">
+                        <span>Про</span>
+                        <span class="threshold-arrow" aria-hidden="true">&rarr;</span>
+                        <span class="threshold-next">Про+</span>
+                      </div>
+                      <strong>35 <small>баллов</small></strong>
+                    </div>
+                  </div>
+                  <p class="threshold-note">Баллы обнуляются после каждого повышения статуса.</p>
+                </aside>
+              </div>
+
+              <div class="points-note reveal">
+                <span class="footnote-mark">i</span>
+                За каждый ивент выдаётся блок привата ProtectionStones с радиусом 64 блока (129x129). Исключение: раздачи и неофициальные ивенты.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home" aria-label="Minox - на главную">
+            <span class="brand-name">MIN<span>OX</span></span>
+          </a>
+          <p>Ванильное выживание с характером. Стройте, исследуйте и играйте вместе с сообществом Minox.</p>
+          <button class="footer-ip" type="button" data-copy="minox.mineserver.xyz">
+            <span>minox.mineserver.xyz</span>
+            <span class="copy-mark" aria-hidden="true">+</span>
+          </button>
+        </div>
+
+        <div>
+          <h3>Разделы</h3>
+          <ul class="footer-links">
+            <li><a href="#join">Как начать</a></li>
+            <li><a href="#rules">Правила</a></li>
+            <li><a href="#donate">Донат</a></li>
+            <li><button class="footer-link-btn" type="button" data-faq-open>Q/A</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Документы</h3>
+          <ul class="footer-links">
+            <li><button class="footer-link-btn" type="button" data-policy-open="policy-privacy">Политика конфиденциальности</button></li>
+            <li><button class="footer-link-btn" type="button" data-policy-open="policy-terms">Пользовательское соглашение</button></li>
+            <li><button class="footer-link-btn" type="button" data-policy-open="policy-private">Политика приватности</button></li>
+            <li><a href="#rules">Правила сервера</a></li>
+          </ul>
+          <div class="footer-meta">Версия 26.2</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-legal">
+          <span>&copy; 2026 Minox. Все права защищены.</span>
+          <button class="footer-legal-link" type="button" data-policy-open="policy-privacy">Политика конфиденциальности</button>
+          <button class="footer-legal-link" type="button" data-policy-open="policy-terms">Пользовательское соглашение</button>
+          <button class="footer-legal-link" type="button" data-faq-open>Q/A</button>
+        </div>
+        <div class="footer-social">
+          <a class="social-link" href="https://t.me/MinoxMinecraft" target="_blank" rel="noopener noreferrer" aria-label="Telegram @MinoxMinecraft">
+            <img src="assets/telegram.svg" alt="" width="18" height="18" loading="lazy">
+            <span>@MinoxMinecraft</span>
+          </a>
+          <a class="social-link" href="https://discord.gg/kBCXcxZAs4" target="_blank" rel="noopener noreferrer" aria-label="Discord сервер Minox">
+            <img src="assets/discord.svg" alt="" width="18" height="18" loading="lazy">
+            <span>Discord</span>
+          </a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">Не связан с Mojang Studios или Microsoft. Minecraft - товарный знак Mojang Studios.</p>
+      <p class="footer-credit">Сайт сделал vunya100.</p>
+    </div>
+  </footer>
+
+  <dialog class="policy-modal faq-modal" id="faqModal" aria-labelledby="faqTitle">
+    <div class="policy-modal-inner">
+      <div class="policy-modal-head">
+        <div>
+          <span class="eyebrow">Справка</span>
+          <h2 id="faqTitle">Q/A</h2>
+        </div>
+        <button class="modal-close" type="button" data-faq-close aria-label="Закрыть Q/A">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="policy-modal-body" tabindex="0" aria-label="Частые вопросы">
+        <div class="faq-list">
+              <details class="faq-item">
+                <summary>
+                  <span>Как начать играть на Minox?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Запустите Minecraft версии 26.2, добавьте сервер с адресом <code>minox.mineserver.xyz</code> и подключитесь. При первом входе зарегистрируйтесь командой <code>/register &lt;пароль&gt; &lt;пароль&gt;</code>, затем войдите через <code>/login &lt;пароль&gt;</code>. Пароль - от 8 до 26 символов. Перед первым входом прочитайте правила.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Чем Minox отличается от обычного выживания?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Основа - ванильное выживание. Дополнительно работают приватные блоки ProtectionStones радиусом 64 блока, дома с лимитами по мирам, <code>/rtp</code> в радиусе 1000-2500 блоков с кулдауном 3 секунды и <code>/tpa</code>. В Энде элитры ограничены 1000 блоками от центра.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Какие команды доступны игрокам?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Всем доступны <code>/sethome</code>, <code>/home</code>, <code>/rtp</code>, <code>/tpa</code>, <code>/tpaccept</code>, <code>/tpdeny</code>, <code>/ps</code> и <code>/report</code>. Запрос <code>/tpa</code> действует 60 секунд, повторная отправка - через 30 секунд. Статусы Игрок+, Про и Про+ добавляют <code>/feed</code>, <code>/heal</code> и <code>/fly</code> согласно таблице донатов.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Как получить донат?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Донат можно получить за участие в ивентах от администрации. За ивенты начисляются баллы: 15 баллов - Игрок+, 25 баллов - Про, 35 баллов - Про+. Баллы обнуляются после каждого повышения.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Что такое микоин?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Микоин - ивентовая игровая валюта сервера. Она используется в рамках ивентов и активности сообщества.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Как начисляются баллы?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>За раздачи - 1 балл, за "Сплиф" - 2 балла, за "Прятки" - 1 балл за проигрыш и 3 балла за победу, за неофициальные ивенты - 1 балл, за прочие ивенты - 2 балла. За ивент также выдаётся блок привата ProtectionStones радиусом 64 блока, кроме раздач и неофициальных ивентов.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Сбрасываются ли баллы?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Да, баллы обнуляются после каждого повышения статуса. Дальше вы начинаете накапливать их заново.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Как работают элитры в Энде?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Полёт на элитрах разрешён только в радиусе 1000 блоков от центра Энда. За этой границей элитры отключаются, а гасты сбрасывают наездника - так исследование Края остаётся размеренным.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Почему Нижний мир может быть закрыт?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Нижний мир иногда закрывают через DimensionControl для баланса или технических работ. При входе сервер покажет сообщение; когда измерение откроют, доступ вернётся.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Выпадают ли головы игроков?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Да. Если игрок погибает от другого игрока, выпадает его голова. Это одна из особенностей Minox.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Что делать, если меня вызвали на проверку?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Спокойно пройти проверку через AnyDesk. По умолчанию на неё даётся 8 минут, максимум - 60. Выход из игры, отказ от проверки или удаление улик приводят к бану по пункту 2.3. При добровольном признании в использовании запрещённого ПО срок бана по пункту 1.1 сокращается до 14 дней.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Как вернуть ресурсы после ПВП?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>По умолчанию ресурсы, полученные в ходе ПВП, возвращаются владельцам. Если договориться не удалось, обратитесь к администрации через репорты.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Куда сообщать о нарушении?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Используйте <code>/report &lt;ник&gt; &lt;причина&gt;</code>. Укажите никнейм нарушителя и кратко опишите ситуацию - репорт попадёт в меню модерации.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Как защитить постройки?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Поставьте блок привата ProtectionStones - изумрудную руду с радиусом 64 блока (129x129). Внутри привата отключены PvP, TNT, взрывы криперов, визера и гастов. Блоки привата выдаются за ивенты; подробности - в разделе "Донат".</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Сколько домов можно создать?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>В обычном мире - 5 домов, в Нижнем мире - 2, в Краю - 1. Телепортация <code>/home</code> занимает 5 секунд, кулдаун - 30 секунд; при движении телепортация отменяется.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Куда пропадают вещи с земли?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Раз в 5 минут сервер очищает выброшенные предметы. Алмазы и незеритовые слитки не удаляются, но ценные вещи лучше хранить в сундуках или привате.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Есть ли голосовой чат?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Да, на сервере работает Simple Voice Chat. В голосовом чате действуют те же правила, что и в текстовом: без оскорблений, спама и помех.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Можно ли стать Админом или Владельцем?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Админ и Владелец - служебные статусы администрации. Они не выдаются за баллы и не продаются.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Где смотреть онлайн сервера?</span>
+                  <span class="faq-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <p>На этой странице: блок статуса обновляется автоматически. Также можно проверить подключение по IP <code>minox.mineserver.xyz</code>.</p>
+                </div>
+              </details>
+            </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="policy-modal" id="policies" aria-labelledby="policiesTitle">
+    <div class="policy-modal-inner">
+      <div class="policy-modal-head">
+        <div>
+          <span class="eyebrow">Документы</span>
+          <h2 id="policiesTitle">Политики и соглашение</h2>
+        </div>
+        <button class="modal-close" type="button" data-policy-close aria-label="Закрыть документы">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="policy-modal-body" tabindex="0" aria-label="Тексты документов">
+        <article class="policy-card" id="policy-privacy">
+          <div class="policy-head">
+            <span class="policy-icon" aria-hidden="true">01</span>
+            <div>
+              <h3>Политика конфиденциальности</h3>
+              <p class="policy-date">Обновлено 9 декабря 2026</p>
+            </div>
+          </div>
+          <div class="policy-body">
+            <p>Настоящая политика описывает, как сайт Minox обращается с информацией посетителей.</p>
+            <ol>
+              <li>Сайт не запрашивает и не сохраняет персональные данные: на нём нет форм регистрации, оплаты и комментариев.</li>
+              <li>Сайт не использует файлы cookie, аналитические системы и рекламные трекеры.</li>
+              <li>Для отображения онлайн-статуса браузер обращается к публичным API mcstatus.io и mcsrvstat.us. При запросе сервисы технически получают IP-адрес посетителя. Обработка данных регулируется политиками этих сервисов.</li>
+              <li>Сайт размещён на GitHub Pages. GitHub может обрабатывать технические данные посетителей в соответствии со своей политикой конфиденциальности.</li>
+              <li>Внешние ссылки могут вести на сторонние ресурсы. Администрация Minox не контролирует их политику.</li>
+              <li>Вопросы по работе сайта можно задать администрации сервера через официальные каналы связи.</li>
+              <li>Политика может обновляться. Актуальная версия всегда опубликована на этой странице.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="policy-card" id="policy-terms">
+          <div class="policy-head">
+            <span class="policy-icon" aria-hidden="true">02</span>
+            <div>
+              <h3>Пользовательское соглашение</h3>
+              <p class="policy-date">Обновлено 9 декабря 2026</p>
+            </div>
+          </div>
+          <div class="policy-body">
+            <p>Соглашение действует для сайта и игрового сервера Minox.</p>
+            <ol>
+              <li>Используя сайт и сервер, вы принимаете правила Minox и это соглашение.</li>
+              <li>Играть можно с официальной версией Minecraft 26.2. Сторонние клиенты, читы и скрипты, дающие преимущество, запрещены.</li>
+              <li>Администрация может выдавать наказания по правилам, а также изменять правила и сроки наказаний.</li>
+              <li>Статусы Игрок+, Про и Про+ выдаются за баллы и не являются покупкой. Возврат и передача статусов не предусмотрены.</li>
+              <li>Игровые ресурсы, постройки и прогресс могут быть утрачены из-за технических работ, атак или ошибок. Администрация не гарантирует их сохранность.</li>
+              <li>Запрещено мешать работе сервера, проводить атаки и использовать уязвимости.</li>
+              <li>Администрация вправе ограничить доступ к сайту и серверу при нарушении правил.</li>
+              <li>Сайт и сервер не связаны с Mojang Studios и Microsoft. Minecraft является товарным знаком Mojang Studios.</li>
+              <li>Актуальная версия соглашения всегда опубликована на этой странице.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="policy-card" id="policy-private">
+          <div class="policy-head">
+            <span class="policy-icon" aria-hidden="true">03</span>
+            <div>
+              <h3>Политика приватности</h3>
+              <p class="policy-date">Обновлено 9 декабря 2026</p>
+            </div>
+          </div>
+          <div class="policy-body">
+            <p>Политика описывает, какие данные могут обрабатываться при игре на сервере Minox.</p>
+            <ol>
+              <li>При подключении сервер может получать никнейм, UUID, IP-адрес, версию клиента и технические логи.</li>
+              <li>Данные используются для авторизации, защиты от читов, модерации, разбора жалоб и восстановления ресурсов.</li>
+              <li>Сообщения чата, репорты и материалы проверок могут сохраняться для рассмотрения нарушений.</li>
+              <li>Проверки проводятся через AnyDesk. Во время проверки администратор может видеть экран и управлять устройством в объёме, необходимом для проверки. Обработка данных в AnyDesk регулируется правилами сервиса.</li>
+              <li>Личные данные не продаются и не передаются третьим лицам, кроме случаев, предусмотренных законом или необходимых для работы сервера.</li>
+              <li>Доступ к данным имеют только уполномоченные администраторы.</li>
+              <li>Данные хранятся не дольше, чем необходимо для модерации и безопасности.</li>
+              <li>Запрос на удаление данных можно направить администрации через официальные каналы связи. Часть логов может сохраняться для безопасности.</li>
+              <li>Сервер не связан с Mojang Studios и Microsoft.</li>
+            </ol>
+          </div>
+        </article>
+
+        <p class="policy-note">Пожалуйста, ознакомьтесь с политиками перед использованием сайта и сервера. Если у вас есть вопросы, обратитесь к администрации через официальные каналы связи.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="game-modal" id="snakeModal" aria-labelledby="snakeTitle">
+    <div class="policy-modal-inner">
+      <div class="policy-modal-head">
+        <div>
+          <span class="eyebrow">Пасхалка</span>
+          <h2 id="snakeTitle">Змейка</h2>
+        </div>
+        <button class="modal-close" type="button" data-snake-close aria-label="Закрыть игру">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="game-body">
+        <div class="game-hud">
+          <span>Счёт: <strong id="snakeScore">0</strong></span>
+          <span id="snakeState">Стрелки или WASD</span>
+        </div>
+        <canvas id="snakeCanvas" width="360" height="360" tabindex="0" aria-label="Игровое поле змейки"></canvas>
+        <div class="game-actions">
+          <button class="btn btn-primary btn-small" id="snakeRestart" type="button">Заново</button>
+          <button class="btn btn-ghost btn-small" id="snakePause" type="button">Пауза</button>
+        </div>
+        <p class="game-hint">Управление: стрелки или WASD. Пробел - пауза. Игра начинается с первого нажатия клавиши.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="game-modal pacman-modal" id="pacmanModal" aria-labelledby="pacmanTitle">
+    <div class="policy-modal-inner">
+      <div class="policy-modal-head">
+        <div>
+          <span class="eyebrow">Пасхалка</span>
+          <h2 id="pacmanTitle">Пакман</h2>
+        </div>
+        <button class="modal-close" type="button" data-pacman-close aria-label="Закрыть игру">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="game-body">
+        <div class="game-hud">
+          <span>Счёт: <strong id="pacmanScore">0</strong></span>
+          <span>Жизни: <strong id="pacmanLives">3</strong></span>
+          <span id="pacmanState">Стрелки или WASD</span>
+        </div>
+        <canvas id="pacmanCanvas" width="380" height="380" tabindex="0" aria-label="Игровое поле пакмана"></canvas>
+        <div class="game-actions">
+          <button class="btn btn-primary btn-small" id="pacmanRestart" type="button">Заново</button>
+          <button class="btn btn-ghost btn-small" id="pacmanPause" type="button">Пауза</button>
+        </div>
+        <p class="game-hint">Управление: стрелки или WASD. Пробел - пауза. Съешьте все точки и избегайте призраков. Крупные точки дают неуязвимость.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="game-modal eggs-modal" id="eggsModal" aria-labelledby="eggsTitle">
+    <div class="policy-modal-inner">
+      <div class="policy-modal-head">
+        <div>
+          <span class="eyebrow">Пасхалки</span>
+          <h2 id="eggsTitle">Меню пасхалок</h2>
+        </div>
+        <button class="modal-close" type="button" data-eggs-close aria-label="Закрыть меню пасхалок">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="game-body">
+        <p class="game-hint">Наберите слово на странице, когда не печатаете в поле ввода. Здесь собраны все пасхалки сайта.</p>
+        <ul class="egg-list">
+          <li class="egg-item">
+            <div>
+              <strong>Змейка</strong>
+              <span>Слово <code>minox</code> - классическая змейка.</span>
+            </div>
+            <button class="btn btn-primary btn-small" type="button" data-egg="snake">Играть</button>
+          </li>
+          <li class="egg-item">
+            <div>
+              <strong>Пакман</strong>
+              <span>Слово <code>pacman</code> - лабиринт с точками и призраками.</span>
+            </div>
+            <button class="btn btn-primary btn-small" type="button" data-egg="pacman">Играть</button>
+          </li>
+          <li class="egg-item">
+            <div>
+              <strong>Журнал изменений</strong>
+              <span>Слово <code>log</code> - история версий сайта.</span>
+            </div>
+            <button class="btn btn-ghost btn-small" type="button" data-egg="log">Открыть</button>
+          </li>
+        </ul>
+        <p class="game-hint">Подсказка: слово <code>code</code> открывает это меню.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="game-modal changelog-modal" id="changelogModal" aria-labelledby="changelogTitle">
+    <div class="policy-modal-inner">
+      <div class="policy-modal-head">
+        <div>
+          <span class="eyebrow">Пасхалка</span>
+          <h2 id="changelogTitle">Журнал изменений</h2>
+        </div>
+        <button class="modal-close" type="button" data-changelog-close aria-label="Закрыть журнал изменений">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="policy-modal-body changelog-body">
+        <ol class="changelog-list">
+          <li class="changelog-item">
+            <span class="changelog-version">1.0</span>
+            <div><strong>Запуск сайта</strong><p>Главная, мониторинг, правила, донат-статусы, Q/A и политики.</p></div>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-version">1.1</span>
+            <div><strong>Правила</strong><p>Похожие пункты объединены, добавлены наказания за 1-е, 2-е и 3-е нарушение.</p></div>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-version">1.2</span>
+            <div><strong>Вкладки</strong><p>Q/A и Донат собраны внизу страницы, документы открываются в отдельном окне.</p></div>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-version">1.3</span>
+            <div><strong>Игроки онлайн</strong><p>Список игроков с головами, резервный API и запасные аватары.</p></div>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-version">1.4</span>
+            <div><strong>Пасхалки</strong><p>Змейка по слову minox и этот журнал по слову log.</p></div>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-version">1.5</span>
+            <div><strong>Оформление</strong><p>Верхняя навигация без кубов, социальные ссылки и кредит vunya100.</p></div>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-version">1.6</span>
+            <div><strong>Синхронизация с плагинами</strong><p>Правила приведены к пунктам VWReports и Revises, добавлены приваты ProtectionStones, лимиты домов, проверка через AnyDesk и очистка предметов.</p></div>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-version">1.7</span>
+            <div><strong>Возврат и ужесточение правил</strong><p>Возвращены три раздела правил: общие, проверки и чат. Убраны заголовок о характере и правило об убийстве без причины, добавлено правило о злоупотреблении донатом, наказания ужесточены. Q/A доступен только внизу страницы.</p></div>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-version">1.8</span>
+            <div><strong>Главная без лишнего</strong><p>Убран блок "О сервере", нижняя секция теперь посвящена донату. Q/A открывается отдельным окном только из подвала.</p></div>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-version">1.9</span>
+            <div><strong>Пакман и меню пасхалок</strong><p>Слово pacman запускает Пакмана, code открывает меню пасхалок. Убрано правило о ПВП без причины, нумерация обновлена.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </dialog>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Наверх">
+    <span aria-hidden="true"></span>
+  </button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/app.js?v=1.10"></script>
+</body>
+</html>
