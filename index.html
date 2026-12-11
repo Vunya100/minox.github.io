@@ -2,15 +2,15 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Minox - ванильный Minecraft сервер 26.2</title>
-  <meta name="description" content="Minox - ванильное выживание с приватами ProtectionStones, домами, /rtp, /tpa и ивентами. Полёт в Энде ограничен 1000 блоками. IP: minox.mineserver.xyz. Версия 26.2.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Minox - ванильный Minecraft сервер 26.3</title>
+  <meta name="description" content="Minox - ванильное выживание с приватами ProtectionStones, домами, /rtp, /tpa и ивентами. Полёт в Энде ограничен 1000 блоками. IP: minox.mineserver.xyz. Версия 26.3.">
   <meta name="theme-color" content="#071226">
-  <meta property="og:title" content="Minox - ванильный Minecraft сервер 26.2">
+  <meta property="og:title" content="Minox - ванильный Minecraft сервер 26.3">
   <meta property="og:description" content="Ванильное выживание с характером. Приваты, дома, удобные команды и ивенты. Полёт в Энде ограничен 1000 блоками. IP: minox.mineserver.xyz.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=1.10">
+  <link rel="stylesheet" href="assets/style.css?v=1.16">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -83,7 +83,7 @@
         <span class="copy-mark" aria-hidden="true">+</span>
       </button>
       <div class="sidebar-meta">
-        <span>Версия 26.2</span>
+        <span>Версия 26.3</span>
         <span class="sidebar-dot"></span>
         <span>Ванильное выживание</span>
       </div>
@@ -100,7 +100,7 @@
           </div>
           <h1 class="hero-title reveal">MINOX</h1>
           <div class="hero-meta reveal">
-            <span class="pill pill-accent">Версия 26.2</span>
+            <span class="pill pill-accent">Версия 26.3</span>
             <span class="pill">Без гриферства</span>
           </div>
           <p class="hero-lead reveal">
@@ -174,7 +174,7 @@
             <div class="server-facts">
               <div class="fact">
                 <span>Версия</span>
-                <strong>26.2</strong>
+                <strong>26.3</strong>
               </div>
               <div class="fact">
                 <span>Адрес</span>
@@ -202,7 +202,7 @@
         <div class="section-head reveal">
           <span class="eyebrow">Подключение</span>
           <h2>Начать играть просто</h2>
-          <p>Понадобится Minecraft версии 26.2 и несколько секунд, чтобы добавить сервер в список.</p>
+          <p>Понадобится Minecraft версии 26.3 и несколько секунд, чтобы добавить сервер в список.</p>
         </div>
 
         <div class="join-panel reveal">
@@ -210,7 +210,7 @@
             <div class="step">
               <span class="step-num">01</span>
               <div>
-                <h3>Запустите Minecraft 26.2</h3>
+                <h3>Запустите Minecraft 26.3</h3>
                 <p>Откройте игру и перейдите в раздел многопользовательской игры.</p>
               </div>
             </div>
@@ -239,7 +239,7 @@
             </button>
             <div class="join-meta">
               <span>Версия</span>
-              <strong>26.2</strong>
+              <strong>26.3</strong>
             </div>
             <p class="join-note">Перед первым входом ознакомьтесь с правилами. Это поможет избежать блокировок и сохранить хорошую атмосферу.</p>
           </aside>
@@ -270,11 +270,19 @@
               </div>
               <span class="level-word">нарушение</span>
             </div>
-            <span class="rules-hint">Переключатель меняет наказание во всех таблицах</span>
+            <label class="sr-only" for="rulesSearch">Поиск по правилам</label>
+            <div class="rules-search">
+              <span class="rules-search-icon" aria-hidden="true"></span>
+              <input id="rulesSearch" type="search" placeholder="Поиск по правилам" autocomplete="off" spellcheck="false" aria-describedby="rulesSearchCount">
+              <button class="rules-search-clear" id="rulesSearchClear" type="button" aria-label="Очистить поиск" hidden>&times;</button>
+            </div>
+            <span class="rules-search-count" id="rulesSearchCount" aria-live="polite"></span>
+            <span class="rules-hint">Наказание меняется во всех таблицах. Клавиша / - быстрый поиск.</span>
             <button class="btn btn-ghost btn-small needs-js" id="toggleAllRules" type="button">Свернуть все</button>
           </div>
           <div id="rulesLive" class="sr-only" aria-live="polite"></div>
 
+          <div class="rules-list" id="rulesList">
           <article class="rule-section" id="rules-op">
             <h3 class="rule-title">
               <button class="rule-toggle" type="button" aria-expanded="true" aria-controls="rules-op-panel">
@@ -667,6 +675,7 @@
               </div>
             </div>
           </article>
+          </div>
         </div>
 
         <div class="rules-footnote reveal">
@@ -909,6 +918,7 @@
             <li><a href="#join">Как начать</a></li>
             <li><a href="#rules">Правила</a></li>
             <li><a href="#donate">Донат</a></li>
+            <li><button class="footer-link-btn" type="button" data-eggs-open>Мини-игры</button></li>
             <li><button class="footer-link-btn" type="button" data-faq-open>Q/A</button></li>
           </ul>
         </div>
@@ -921,7 +931,7 @@
             <li><button class="footer-link-btn" type="button" data-policy-open="policy-private">Политика приватности</button></li>
             <li><a href="#rules">Правила сервера</a></li>
           </ul>
-          <div class="footer-meta">Версия 26.2</div>
+          <div class="footer-meta">Версия 26.3</div>
         </div>
       </div>
 
@@ -944,9 +954,17 @@
         </div>
       </div>
       <p class="footer-disclaimer">Не связан с Mojang Studios или Microsoft. Minecraft - товарный знак Mojang Studios.</p>
-      <p class="footer-credit">Сайт сделал vunya100.</p>
+      <p class="footer-credit">Сайт был сделан vunya100 при поддержке Arnimaz21.</p>
     </div>
   </footer>
+
+  <nav class="mobile-dock" aria-label="Мобильная навигация">
+    <a class="mobile-dock-link" href="#home"><span aria-hidden="true">01</span>Главная</a>
+    <a class="mobile-dock-link" href="#rules"><span aria-hidden="true">02</span>Правила</a>
+    <a class="mobile-dock-link" href="#donate"><span aria-hidden="true">03</span>Донат</a>
+    <button class="mobile-dock-link" type="button" data-eggs-open><span aria-hidden="true">04</span>Игры</button>
+    <button class="mobile-dock-link" type="button" data-faq-open><span aria-hidden="true">05</span>Q/A</button>
+  </nav>
 
   <dialog class="policy-modal faq-modal" id="faqModal" aria-labelledby="faqTitle">
     <div class="policy-modal-inner">
@@ -967,7 +985,7 @@
                   <span class="faq-chevron" aria-hidden="true"></span>
                 </summary>
                 <div class="faq-answer">
-                  <p>Запустите Minecraft версии 26.2, добавьте сервер с адресом <code>minox.mineserver.xyz</code> и подключитесь. При первом входе зарегистрируйтесь командой <code>/register &lt;пароль&gt; &lt;пароль&gt;</code>, затем войдите через <code>/login &lt;пароль&gt;</code>. Пароль - от 8 до 26 символов. Перед первым входом прочитайте правила.</p>
+                  <p>Запустите Minecraft версии 26.3, добавьте сервер с адресом <code>minox.mineserver.xyz</code> и подключитесь. При первом входе зарегистрируйтесь командой <code>/register &lt;пароль&gt; &lt;пароль&gt;</code>, затем войдите через <code>/login &lt;пароль&gt;</code>. Пароль - от 8 до 26 символов. Перед первым входом прочитайте правила.</p>
                 </div>
               </details>
               <details class="faq-item">
@@ -1183,7 +1201,7 @@
             <p>Соглашение действует для сайта и игрового сервера Minox.</p>
             <ol>
               <li>Используя сайт и сервер, вы принимаете правила Minox и это соглашение.</li>
-              <li>Играть можно с официальной версией Minecraft 26.2. Сторонние клиенты, читы и скрипты, дающие преимущество, запрещены.</li>
+              <li>Играть можно с официальной версией Minecraft 26.3. Сторонние клиенты, читы и скрипты, дающие преимущество, запрещены.</li>
               <li>Администрация может выдавать наказания по правилам, а также изменять правила и сроки наказаний.</li>
               <li>Статусы Игрок+, Про и Про+ выдаются за баллы и не являются покупкой. Возврат и передача статусов не предусмотрены.</li>
               <li>Игровые ресурсы, постройки и прогресс могут быть утрачены из-за технических работ, атак или ошибок. Администрация не гарантирует их сохранность.</li>
@@ -1238,14 +1256,21 @@
       <div class="game-body">
         <div class="game-hud">
           <span>Счёт: <strong id="snakeScore">0</strong></span>
-          <span id="snakeState">Стрелки или WASD</span>
+          <span id="snakeState">Стрелки, WASD или кнопки - старт</span>
         </div>
         <canvas id="snakeCanvas" width="360" height="360" tabindex="0" aria-label="Игровое поле змейки"></canvas>
+        <div class="game-touch game-touch-dpad" role="group" aria-label="Сенсорное управление змейкой">
+          <button class="touch-btn touch-up" type="button" data-snake-dir="up" aria-label="Вверх">↑</button>
+          <button class="touch-btn touch-left" type="button" data-snake-dir="left" aria-label="Влево">←</button>
+          <button class="touch-btn touch-center" type="button" data-snake-pause aria-label="Пауза">Пауза</button>
+          <button class="touch-btn touch-right" type="button" data-snake-dir="right" aria-label="Вправо">→</button>
+          <button class="touch-btn touch-down" type="button" data-snake-dir="down" aria-label="Вниз">↓</button>
+        </div>
         <div class="game-actions">
           <button class="btn btn-primary btn-small" id="snakeRestart" type="button">Заново</button>
           <button class="btn btn-ghost btn-small" id="snakePause" type="button">Пауза</button>
         </div>
-        <p class="game-hint">Управление: стрелки или WASD. Пробел - пауза. Игра начинается с первого нажатия клавиши.</p>
+        <p class="game-hint">Управление: стрелки, WASD или экранные кнопки. Пробел - пауза. Игра начинается с первого нажатия.</p>
       </div>
     </div>
   </dialog>
@@ -1265,14 +1290,118 @@
         <div class="game-hud">
           <span>Счёт: <strong id="pacmanScore">0</strong></span>
           <span>Жизни: <strong id="pacmanLives">3</strong></span>
-          <span id="pacmanState">Стрелки или WASD</span>
+          <span id="pacmanState">Стрелки, WASD или кнопки - старт</span>
         </div>
         <canvas id="pacmanCanvas" width="380" height="380" tabindex="0" aria-label="Игровое поле пакмана"></canvas>
+        <div class="game-touch game-touch-dpad" role="group" aria-label="Сенсорное управление пакманом">
+          <button class="touch-btn touch-up" type="button" data-pacman-dir="up" aria-label="Вверх">↑</button>
+          <button class="touch-btn touch-left" type="button" data-pacman-dir="left" aria-label="Влево">←</button>
+          <button class="touch-btn touch-center" type="button" data-pacman-pause aria-label="Пауза">Пауза</button>
+          <button class="touch-btn touch-right" type="button" data-pacman-dir="right" aria-label="Вправо">→</button>
+          <button class="touch-btn touch-down" type="button" data-pacman-dir="down" aria-label="Вниз">↓</button>
+        </div>
         <div class="game-actions">
           <button class="btn btn-primary btn-small" id="pacmanRestart" type="button">Заново</button>
           <button class="btn btn-ghost btn-small" id="pacmanPause" type="button">Пауза</button>
         </div>
-        <p class="game-hint">Управление: стрелки или WASD. Пробел - пауза. Съешьте все точки и избегайте призраков. Крупные точки дают неуязвимость.</p>
+        <p class="game-hint">Управление: стрелки, WASD или экранные кнопки. Пробел - пауза. Съешьте все точки и избегайте призраков. Крупные точки дают неуязвимость.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="game-modal tetris-modal" id="tetrisModal" aria-labelledby="tetrisTitle">
+    <div class="policy-modal-inner">
+      <div class="policy-modal-head">
+        <div>
+          <span class="eyebrow">Пасхалка</span>
+          <h2 id="tetrisTitle">Тетрис</h2>
+        </div>
+        <button class="modal-close" type="button" data-tetris-close aria-label="Закрыть игру">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="game-body">
+        <div class="game-hud">
+          <span>Счёт: <strong id="tetrisScore">0</strong></span>
+          <span>Линии: <strong id="tetrisLines">0</strong></span>
+          <span>Уровень: <strong id="tetrisLevel">1</strong></span>
+          <span id="tetrisState">Стрелки, WASD или кнопки - старт</span>
+        </div>
+        <canvas id="tetrisCanvas" class="tetris-canvas" width="200" height="400" tabindex="0" aria-label="Игровое поле тетриса"></canvas>
+        <div class="game-touch game-touch-grid" role="group" aria-label="Сенсорное управление тетрисом">
+          <button class="touch-btn" type="button" data-tetris-action="left" aria-label="Влево">←</button>
+          <button class="touch-btn" type="button" data-tetris-action="rotate" aria-label="Повернуть">↻</button>
+          <button class="touch-btn" type="button" data-tetris-action="right" aria-label="Вправо">→</button>
+          <button class="touch-btn" type="button" data-tetris-action="down" aria-label="Опустить на клетку">↓</button>
+          <button class="touch-btn touch-wide" type="button" data-tetris-action="drop" aria-label="Сброс">Сброс</button>
+          <button class="touch-btn" type="button" data-tetris-action="pause" aria-label="Пауза">Пауза</button>
+        </div>
+        <div class="game-actions">
+          <button class="btn btn-primary btn-small" id="tetrisRestart" type="button">Заново</button>
+          <button class="btn btn-ghost btn-small" id="tetrisPause" type="button">Пауза</button>
+        </div>
+        <p class="game-hint">Стрелки, WASD или экранные кнопки: вверх - поворот, вниз - ускорить, пробел - сброс, P - пауза.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="game-modal game2048-modal" id="game2048Modal" aria-labelledby="game2048Title">
+    <div class="policy-modal-inner">
+      <div class="policy-modal-head">
+        <div>
+          <span class="eyebrow">Пасхалка</span>
+          <h2 id="game2048Title">2048</h2>
+        </div>
+        <button class="modal-close" type="button" data-2048-close aria-label="Закрыть игру">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="game-body">
+        <div class="game-hud">
+          <span>Счёт: <strong id="g2048Score">0</strong></span>
+          <span>Рекорд: <strong id="g2048Best">0</strong></span>
+          <span id="g2048State">Стрелки или WASD</span>
+        </div>
+        <div class="g2048-board" id="g2048Board" role="application" aria-label="Поле игры 2048" tabindex="0">
+          <div class="g2048-grid" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="g2048-tiles" id="g2048Tiles" aria-hidden="true"></div>
+        </div>
+        <div class="game-actions">
+          <button class="btn btn-primary btn-small" id="g2048Restart" type="button">Заново</button>
+        </div>
+        <p class="game-hint">Стрелки или WASD - сдвиг плиток. Свайпы на поле тоже работают.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="game-modal breakout-modal" id="breakoutModal" aria-labelledby="breakoutTitle">
+    <div class="policy-modal-inner">
+      <div class="policy-modal-head">
+        <div>
+          <span class="eyebrow">Пасхалка</span>
+          <h2 id="breakoutTitle">Арканоид</h2>
+        </div>
+        <button class="modal-close" type="button" data-breakout-close aria-label="Закрыть игру">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="game-body">
+        <div class="game-hud">
+          <span>Счёт: <strong id="breakoutScore">0</strong></span>
+          <span>Жизни: <strong id="breakoutLives">3</strong></span>
+          <span id="breakoutState">Стрелка или мышь - старт</span>
+        </div>
+        <canvas id="breakoutCanvas" class="breakout-canvas" width="420" height="320" tabindex="0" aria-label="Игровое поле арканоида"></canvas>
+        <div class="game-actions">
+          <button class="btn btn-primary btn-small" id="breakoutRestart" type="button">Заново</button>
+          <button class="btn btn-ghost btn-small" id="breakoutPause" type="button">Пауза</button>
+        </div>
+        <p class="game-hint">Двигайте платформу мышью, пальцем или стрелками. Отбейте все блоки.</p>
       </div>
     </div>
   </dialog>
@@ -1304,6 +1433,27 @@
               <span>Слово <code>pacman</code> - лабиринт с точками и призраками.</span>
             </div>
             <button class="btn btn-primary btn-small" type="button" data-egg="pacman">Играть</button>
+          </li>
+          <li class="egg-item">
+            <div>
+              <strong>Тетрис</strong>
+              <span>Слово <code>tetris</code> - падающие фигуры и линии.</span>
+            </div>
+            <button class="btn btn-primary btn-small" type="button" data-egg="tetris">Играть</button>
+          </li>
+          <li class="egg-item">
+            <div>
+              <strong>2048</strong>
+              <span>Слово <code>2048</code> - сдвигайте плитки и собирайте числа.</span>
+            </div>
+            <button class="btn btn-primary btn-small" type="button" data-egg="2048">Играть</button>
+          </li>
+          <li class="egg-item">
+            <div>
+              <strong>Арканоид</strong>
+              <span>Слово <code>breakout</code> - отбейте мяч и разбейте блоки.</span>
+            </div>
+            <button class="btn btn-primary btn-small" type="button" data-egg="breakout">Играть</button>
           </li>
           <li class="egg-item">
             <div>
@@ -1353,7 +1503,7 @@
           </li>
           <li class="changelog-item">
             <span class="changelog-version">1.5</span>
-            <div><strong>Оформление</strong><p>Верхняя навигация без кубов, социальные ссылки и кредит vunya100.</p></div>
+            <div><strong>Оформление</strong><p>Верхняя навигация без кубов, социальные ссылки и кредит vunya100 при поддержке Arnimaz21.</p></div>
           </li>
           <li class="changelog-item">
             <span class="changelog-version">1.6</span>
@@ -1371,6 +1521,14 @@
             <span class="changelog-version">1.9</span>
             <div><strong>Пакман и меню пасхалок</strong><p>Слово pacman запускает Пакмана, code открывает меню пасхалок. Убрано правило о ПВП без причины, нумерация обновлена.</p></div>
           </li>
+          <li class="changelog-item">
+            <span class="changelog-version">1.10</span>
+            <div><strong>Тетрис, 2048 и Арканоид</strong><p>Слова tetris, 2048 и breakout запускают новые игры, они же добавлены в меню code. Змейка, Пакман, Тетрис и Арканоид получили плавную анимацию, окна - мягкое появление.</p></div>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-version">1.11</span>
+            <div><strong>Мобильная версия и удобные правила</strong><p>Добавлены сенсорные кнопки для игр, нижняя навигация на телефонах и поддержка экранов с вырезом. Появился поиск по правилам, обновлены кредит и версия сервера 26.3.</p></div>
+          </li>
         </ol>
       </div>
     </div>
@@ -1381,6 +1539,7 @@
   </button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/app.js?v=1.10"></script>
+  <script src="assets/games.js?v=1.16"></script>
+  <script src="assets/app.js?v=1.16"></script>
 </body>
 </html>

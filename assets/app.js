@@ -313,6 +313,88 @@
 
   updateToggleAllBtn();
 
+  const rulesSearch = $('#rulesSearch');
+  const rulesSearchClear = $('#rulesSearchClear');
+  const rulesSearchCount = $('#rulesSearchCount');
+
+  function normalizeRuleText(value) {
+    return value.toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+  }
+
+  function applyRulesSearch() {
+    if (!rulesSearch) {
+      return;
+    }
+    const query = normalizeRuleText(rulesSearch.value);
+    const active = query.length > 0;
+    let visible = 0;
+
+    ruleSections.forEach((section) => {
+      let sectionVisible = 0;
+      $$('.rule-table tbody tr', section).forEach((row) => {
+        const matches = !query || normalizeRuleText(row.textContent).includes(query);
+        row.hidden = !matches;
+        if (matches) {
+          sectionVisible += 1;
+        }
+      });
+      section.hidden = active && sectionVisible === 0;
+      if (active && sectionVisible > 0) {
+        setRuleCollapsed(section, false);
+      } else if (!active) {
+        setRuleCollapsed(section, section.hasAttribute('data-default-collapsed'));
+      }
+      visible += sectionVisible;
+    });
+
+    if (rulesSearchClear) {
+      rulesSearchClear.hidden = !active;
+    }
+    if (rulesSearchCount) {
+      if (!active) {
+        rulesSearchCount.textContent = '';
+      } else if (visible === 0) {
+        rulesSearchCount.textContent = 'Ничего не найдено';
+      } else {
+        rulesSearchCount.textContent = 'Найдено правил: ' + visible;
+      }
+    }
+    updateToggleAllBtn();
+  }
+
+  rulesSearch?.addEventListener('input', applyRulesSearch);
+  rulesSearch?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && rulesSearch.value) {
+      event.preventDefault();
+      rulesSearch.value = '';
+      applyRulesSearch();
+    }
+  });
+  rulesSearchClear?.addEventListener('click', () => {
+    if (!rulesSearch) {
+      return;
+    }
+    rulesSearch.value = '';
+    applyRulesSearch();
+    rulesSearch.focus();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
+    const target = event.target;
+    if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
+      return;
+    }
+    if (document.querySelector('dialog[open]') || !rulesSearch) {
+      return;
+    }
+    event.preventDefault();
+    rulesSearch.focus({ preventScroll: true });
+    rulesSection?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  });
+
   $$('a[href^="#rules-"]').forEach((link) => {
     link.addEventListener('click', () => {
       const target = $(link.getAttribute('href'));
@@ -966,6 +1048,10 @@
   let snakeTimer = 0;
   let snakeRunning = false;
   let snakeOver = false;
+  let snakePrev = [];
+  let snakeStepAt = 0;
+  let snakeProgress = 1;
+  let snakeRaf = 0;
 
   function snakeCellSize() {
     return snakeCanvas ? snakeCanvas.width / SNAKE_GRID : 0;
@@ -1006,26 +1092,28 @@
     }
 
     const foodPad = Math.max(2, cell * 0.16);
+    const foodPulse = 1 + Math.sin(performance.now() * 0.004) * 0.12;
     snakeCtx.fillStyle = '#ffc857';
     snakeCtx.shadowColor = 'rgba(255, 200, 87, 0.65)';
     snakeCtx.shadowBlur = 14;
     snakeCtx.beginPath();
-    snakeCtx.arc((snakeFood.x + 0.5) * cell, (snakeFood.y + 0.5) * cell, cell * 0.3, 0, Math.PI * 2);
+    snakeCtx.arc((snakeFood.x + 0.5) * cell, (snakeFood.y + 0.5) * cell, cell * 0.3 * foodPulse, 0, Math.PI * 2);
     snakeCtx.fill();
     snakeCtx.shadowBlur = 0;
 
     snakeBody.forEach((segment, index) => {
       const pad = index === 0 ? foodPad * 0.7 : foodPad;
-      const x = segment.x * cell + pad;
-      const y = segment.y * cell + pad;
+      const previous = snakePrev[index] || snakePrev[snakePrev.length - 1] || segment;
+      const drawX = (previous.x + (segment.x - previous.x) * snakeProgress) * cell + pad;
+      const drawY = (previous.y + (segment.y - previous.y) * snakeProgress) * cell + pad;
       const width = cell - pad * 2;
       const radius = Math.max(3, cell * 0.22);
       snakeCtx.fillStyle = index === 0 ? '#8df1ff' : 'rgba(47, 123, 255, ' + Math.max(0.35, 0.95 - index * 0.03) + ')';
       snakeCtx.beginPath();
       if (typeof snakeCtx.roundRect === 'function') {
-        snakeCtx.roundRect(x, y, width, width, radius);
+        snakeCtx.roundRect(drawX, drawY, width, width, radius);
       } else {
-        snakeCtx.rect(x, y, width, width);
+        snakeCtx.rect(drawX, drawY, width, width);
       }
       snakeCtx.fill();
     });
@@ -1037,6 +1125,9 @@
     snakeNext = { x: 1, y: 0 };
     snakePoints = 0;
     snakeOver = false;
+    snakePrev = snakeBody.map((segment) => ({ ...segment }));
+    snakeProgress = 1;
+    snakeStepAt = performance.now();
     if (snakeScore) {
       snakeScore.textContent = '0';
     }
@@ -1066,6 +1157,9 @@
       resetSnake();
     }
     snakeRunning = true;
+    snakeStepAt = snakeProgress < 1
+      ? performance.now() - snakeProgress * SNAKE_TICK
+      : performance.now();
     if (snakeState) {
       snakeState.textContent = 'Игра';
     }
@@ -1079,6 +1173,9 @@
     if (!snakeRunning || snakeOver) {
       return;
     }
+    snakePrev = snakeBody.map((segment) => ({ ...segment }));
+    snakeStepAt = performance.now();
+    snakeProgress = 0;
     snakeDir = snakeNext;
     const head = { x: snakeBody[0].x + snakeDir.x, y: snakeBody[0].y + snakeDir.y };
     if (head.x < 0 || head.y < 0 || head.x >= SNAKE_GRID || head.y >= SNAKE_GRID) {
@@ -1100,7 +1197,18 @@
     } else {
       snakeBody.pop();
     }
+  }
+
+  function snakeLoop(now) {
+    if (!snakeDialog?.open) {
+      snakeRaf = 0;
+      return;
+    }
+    if (snakeRunning) {
+      snakeProgress = Math.min(1, (now - snakeStepAt) / SNAKE_TICK);
+    }
     drawSnake();
+    snakeRaf = requestAnimationFrame(snakeLoop);
   }
 
   function turnSnake(x, y) {
@@ -1142,22 +1250,33 @@
     openGameDialog(snakeDialog);
     resetSnake();
     if (snakeState) {
-      snakeState.textContent = 'Стрелка или WASD - старт';
+      snakeState.textContent = 'Стрелки, WASD или кнопки - старт';
     }
     if (snakePauseBtn) {
       snakePauseBtn.textContent = 'Пауза';
     }
     window.setTimeout(() => snakeCanvas?.focus(), 80);
+    if (!snakeRaf) {
+      snakeRaf = requestAnimationFrame(snakeLoop);
+    }
   }
 
   function closeSnake() {
     stopSnake();
+    if (snakeRaf) {
+      cancelAnimationFrame(snakeRaf);
+      snakeRaf = 0;
+    }
     closeGameDialog(snakeDialog);
   }
 
   $('[data-snake-close]', snakeDialog)?.addEventListener('click', closeSnake);
   snakeDialog?.addEventListener('close', () => {
     stopSnake();
+    if (snakeRaf) {
+      cancelAnimationFrame(snakeRaf);
+      snakeRaf = 0;
+    }
     if (!document.querySelector('dialog[open]')) {
       document.body.classList.remove('modal-open');
     }
@@ -1174,6 +1293,18 @@
   }
 
   snakePauseBtn?.addEventListener('click', toggleSnakePause);
+  const SNAKE_TOUCH_DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  $$('[data-snake-dir]', snakeDialog).forEach((button) => {
+    button.addEventListener('click', () => {
+      const dir = SNAKE_TOUCH_DIRS[button.dataset.snakeDir];
+      if (!dir) {
+        return;
+      }
+      ensureSnakeStarted();
+      turnSnake(dir[0], dir[1]);
+    });
+  });
+  $('[data-snake-pause]', snakeDialog)?.addEventListener('click', toggleSnakePause);
   snakeDialog?.addEventListener('keydown', (event) => {
     const key = event.key.toLowerCase();
     if (event.key === 'ArrowUp' || key === 'w') {
@@ -1256,6 +1387,11 @@
   let pacmanFright = 0;
   let pacmanRelease = 0;
   let pacmanTicks = 0;
+  let pacmanPrevPlayer = null;
+  let pacmanPrevGhosts = [];
+  let pacmanStepAt = 0;
+  let pacmanProgress = 1;
+  let pacmanRaf = 0;
 
   function pacmanCell(x, y) {
     return pacmanTiles[y]?.[x] ?? '#';
@@ -1294,6 +1430,20 @@
     }));
     pacmanFright = 0;
     pacmanRelease = 6;
+    pacmanPrevPlayer = { x: pacmanPlayer.x, y: pacmanPlayer.y };
+    pacmanPrevGhosts = pacmanGhosts.map((ghost) => ({ x: ghost.x, y: ghost.y }));
+    pacmanProgress = 1;
+    pacmanStepAt = performance.now();
+  }
+
+  function pacmanLerp(previous, current, axis) {
+    if (!previous) {
+      return current[axis];
+    }
+    if (Math.abs(previous.x - current.x) > 2 || Math.abs(previous.y - current.y) > 2) {
+      return current[axis];
+    }
+    return previous[axis] + (current[axis] - previous[axis]) * pacmanProgress;
   }
 
   function pacmanStop() {
@@ -1332,7 +1482,7 @@
     pacmanTicks = 0;
     pacmanResetPositions();
     pacmanUpdateHud();
-    pacmanSetState('Стрелка или WASD - старт');
+    pacmanSetState('Стрелки, WASD или кнопки - старт');
     if (pacmanPauseBtn) {
       pacmanPauseBtn.textContent = 'Пауза';
     }
@@ -1362,7 +1512,7 @@
     } else if (pacmanPlayer && (pacmanPlayer.dx || pacmanPlayer.dy || pacmanPlayer.nextDx || pacmanPlayer.nextDy)) {
       pacmanStart();
     } else {
-      pacmanSetState('Стрелка или WASD - старт');
+      pacmanSetState('Стрелки, WASD или кнопки - старт');
     }
   }
 
@@ -1512,6 +1662,10 @@
     if (!pacmanRunning || pacmanOver || pacmanWon) {
       return;
     }
+    pacmanPrevPlayer = { x: pacmanPlayer.x, y: pacmanPlayer.y };
+    pacmanPrevGhosts = pacmanGhosts.map((ghost) => ({ x: ghost.x, y: ghost.y }));
+    pacmanProgress = 0;
+    pacmanStepAt = performance.now();
     pacmanTicks += 1;
     if (pacmanFright > 0) {
       pacmanFright -= 1;
@@ -1575,7 +1729,7 @@
           ctx.arc(left + cell / 2, top + cell / 2, 2, 0, Math.PI * 2);
           ctx.fill();
         } else if (tile === 'o') {
-          const pulse = 1 + Math.sin(pacmanTicks * 0.45) * 0.16;
+          const pulse = 1 + Math.sin(performance.now() * 0.005) * 0.16;
           ctx.fillStyle = '#ffc857';
           ctx.shadowColor = 'rgba(255, 200, 87, 0.7)';
           ctx.shadowBlur = 10;
@@ -1589,8 +1743,8 @@
 
     if (pacmanPlayer) {
       const p = pacmanPlayer;
-      const cx = (p.x + 0.5) * cell;
-      const cy = (p.y + 0.5) * cell;
+      const cx = (pacmanLerp(pacmanPrevPlayer, p, 'x') + 0.5) * cell;
+      const cy = (pacmanLerp(pacmanPrevPlayer, p, 'y') + 0.5) * cell;
       let angle = 0;
       if (p.dx === -1) {
         angle = Math.PI;
@@ -1600,7 +1754,7 @@
         angle = Math.PI / 2;
       }
       const moving = p.dx !== 0 || p.dy !== 0;
-      const mouth = (moving ? 0.3 + Math.abs(Math.sin(pacmanTicks * 0.38)) * 0.42 : 0.32);
+      const mouth = (moving ? 0.3 + Math.abs(Math.sin(performance.now() * 0.012)) * 0.42 : 0.32);
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(angle);
@@ -1615,12 +1769,13 @@
       ctx.restore();
     }
 
-    for (const ghost of pacmanGhosts) {
+    pacmanGhosts.forEach((ghost, index) => {
       if (ghost.hiddenUntil > pacmanTicks) {
-        continue;
+        return;
       }
-      const cx = (ghost.x + 0.5) * cell;
-      const cy = (ghost.y + 0.5) * cell;
+      const previous = pacmanPrevGhosts[index];
+      const cx = (pacmanLerp(previous, ghost, 'x') + 0.5) * cell;
+      const cy = (pacmanLerp(previous, ghost, 'y') + 0.5) * cell;
       const r = cell * 0.36;
       const frightened = pacmanFright > 0;
       ctx.fillStyle = frightened ? '#2f7bff' : ghost.color;
@@ -1646,7 +1801,19 @@
         ctx.arc(eyeX + (pupilX - cx) * 0.2 + ghost.dx * r * 0.12, pupilY + ghost.dy * r * 0.12, r * 0.12, 0, Math.PI * 2);
         ctx.fill();
       });
+    });
+  }
+
+  function pacmanLoop(now) {
+    if (!pacmanDialog?.open) {
+      pacmanRaf = 0;
+      return;
     }
+    if (pacmanRunning && !pacmanOver && !pacmanWon) {
+      pacmanProgress = Math.min(1, (now - pacmanStepAt) / PACMAN_TICK);
+    }
+    pacmanDraw();
+    pacmanRaf = requestAnimationFrame(pacmanLoop);
   }
 
   function openPacman() {
@@ -1656,22 +1823,43 @@
     openGameDialog(pacmanDialog);
     pacmanReset();
     window.setTimeout(() => pacmanCanvas?.focus(), 80);
+    if (!pacmanRaf) {
+      pacmanRaf = requestAnimationFrame(pacmanLoop);
+    }
   }
 
   function closePacman() {
     pacmanStop();
+    if (pacmanRaf) {
+      cancelAnimationFrame(pacmanRaf);
+      pacmanRaf = 0;
+    }
     closeGameDialog(pacmanDialog);
   }
 
   $('[data-pacman-close]', pacmanDialog)?.addEventListener('click', closePacman);
   pacmanDialog?.addEventListener('close', () => {
     pacmanStop();
+    if (pacmanRaf) {
+      cancelAnimationFrame(pacmanRaf);
+      pacmanRaf = 0;
+    }
     if (!document.querySelector('dialog[open]')) {
       document.body.classList.remove('modal-open');
     }
   });
   pacmanRestartBtn?.addEventListener('click', pacmanRestart);
   pacmanPauseBtn?.addEventListener('click', pacmanTogglePause);
+  const PACMAN_TOUCH_DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  $$('[data-pacman-dir]', pacmanDialog).forEach((button) => {
+    button.addEventListener('click', () => {
+      const dir = PACMAN_TOUCH_DIRS[button.dataset.pacmanDir];
+      if (dir) {
+        pacmanQueue(dir[0], dir[1]);
+      }
+    });
+  });
+  $('[data-pacman-pause]', pacmanDialog)?.addEventListener('click', pacmanTogglePause);
   pacmanDialog?.addEventListener('keydown', (event) => {
     const key = event.key.toLowerCase();
     if (key === 'arrowup' || key === 'w') {
@@ -1730,6 +1918,10 @@
     closeGameDialog(eggsDialog);
   }
 
+  $$('[data-eggs-open]').forEach((button) => {
+    button.addEventListener('click', () => openEggs());
+  });
+
   $('[data-eggs-close]', eggsDialog)?.addEventListener('click', closeEggs);
   eggsDialog?.addEventListener('close', () => {
     if (!document.querySelector('dialog[open]')) {
@@ -1746,6 +1938,8 @@
         openPacman();
       } else if (egg === 'log') {
         openChangelog();
+      } else if (window.MinoxGames?.has(egg)) {
+        window.MinoxGames.open(egg);
       }
     });
   });
@@ -1772,6 +1966,15 @@
     } else if (eggBuffer.endsWith('pacman')) {
       eggBuffer = '';
       openPacman();
+    } else if (eggBuffer.endsWith('tetris')) {
+      eggBuffer = '';
+      window.MinoxGames?.open('tetris');
+    } else if (eggBuffer.endsWith('breakout')) {
+      eggBuffer = '';
+      window.MinoxGames?.open('breakout');
+    } else if (eggBuffer.endsWith('2048')) {
+      eggBuffer = '';
+      window.MinoxGames?.open('2048');
     } else if (eggBuffer.endsWith('code')) {
       eggBuffer = '';
       openEggs();
