@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Магазин за микоины - Minox</title>
+  <meta name="description" content="Магазин приватов ProtectionStones за микоины на сервере Minox: радиусы от 8 до 128 блоков, фиксированные цены, апгрейд с зачётом 70% и подбор привата под бюджет.">
+  <meta name="theme-color" content="#060b16">
+  <meta property="og:title" content="Магазин за микоины - Minox">
+  <meta property="og:description" content="Приваты ProtectionStones за микоины: восемь радиусов, прозрачные цены, апгрейд с зачётом 70% и калькулятор бюджета.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css?v=3.9">
+  <link rel="stylesheet" href="assets/shop.css?v=3.9">
+  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    try {
+      if (localStorage.getItem('minox:motion') === 'off') {
+        document.documentElement.classList.add('no-motion');
+      }
+    } catch (error) {}
+  </script>
+</head>
+<body class="shop-page">
+  <a class="skip-link" href="#shop-main">Перейти к содержимому</a>
+
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="minox-wordmark" fill="currentColor">
+        <path d="M0 0h1v1H0zM4 0h1v1H4zM0 1h2v1H0zM3 1h2v1H3zM0 2h1v1H0zM2 2h1v1H2zM4 2h1v1H4zM0 3h1v1H0zM2 3h1v1H2zM4 3h1v1H4zM0 4h1v1H0zM4 4h1v1H4zM0 5h1v1H0zM4 5h1v1H4zM0 6h1v1H0zM4 6h1v1H4z"/>
+        <path d="M6 0h5v1H6zM8 1h1v1H8zM8 2h1v1H8zM8 3h1v1H8zM8 4h1v1H8zM8 5h1v1H8zM6 6h5v1H6z"/>
+        <path d="M12 0h1v1H12zM16 0h1v1H16zM12 1h2v1H12zM16 1h1v1H16zM12 2h1v1H12zM14 2h1v1H14zM16 2h1v1H16zM12 3h1v1H12zM15 3h2v1H15zM12 4h1v1H12zM16 4h1v1H16zM12 5h1v1H12zM16 5h1v1H16zM12 6h1v1H12zM16 6h1v1H16z"/>
+        <path d="M19 0h3v1H19zM18 1h1v1H18zM22 1h1v1H22zM18 2h1v1H18zM22 2h1v1H22zM18 3h1v1H18zM22 3h1v1H22zM18 4h1v1H18zM22 4h1v1H22zM18 5h1v1H18zM22 5h1v1H22zM19 6h3v1H19z"/>
+        <path d="M24 0h1v1H24zM28 0h1v1H28zM24 1h1v1H24zM28 1h1v1H28zM25 2h1v1H25zM27 2h1v1H27zM26 3h1v1H26zM25 4h1v1H25zM27 4h1v1H27zM24 5h1v1H24zM28 5h1v1H28zM24 6h1v1H24zM28 6h1v1H28z"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Minox - на главную">
+        <svg class="brand-mark" viewBox="0 0 29 7" shape-rendering="crispEdges" aria-hidden="true"><use href="#minox-wordmark"/></svg>
+      </a>
+
+      <nav class="topnav" aria-label="Быстрая навигация">
+        <a href="index.html#join">Как начать</a>
+        <a href="index.html#rules">Правила</a>
+        <a class="is-active" href="shop.html" aria-current="page">Магазин</a>
+        <a href="index.html#donate">Донат</a>
+      </nav>
+
+      <button class="icon-button settings-toggle" id="settingsToggle" type="button" aria-label="Настройки сайта" aria-haspopup="dialog" aria-controls="settingsModal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Навигация по сайту" aria-hidden="true" inert>
+    <div class="sidebar-head">
+      <a class="brand" href="index.html" aria-label="Minox - на главную">
+        <svg class="brand-mark" viewBox="0 0 29 7" shape-rendering="crispEdges" aria-hidden="true"><use href="#minox-wordmark"/></svg>
+      </a>
+      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Закрыть меню">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-label">Разделы</div>
+    <nav class="side-nav" aria-label="Основные разделы">
+      <a class="side-link" href="index.html">Главная</a>
+      <a class="side-link" href="index.html#join">Как начать</a>
+      <a class="side-link" href="index.html#rules">Правила</a>
+      <div class="side-sub">
+        <a href="index.html#rules-op">1.0 Общие правила</a>
+        <a href="index.html#rules-check">2.0 Проверки</a>
+        <a href="index.html#rules-chat">3.0 Чат</a>
+      </div>
+      <a class="side-link" href="index.html#donate">Донат</a>
+      <div class="side-sub">
+        <a href="index.html#donate">Статусы и команды</a>
+        <a href="index.html#points">Ивенты и баллы</a>
+      </div>
+      <a class="side-link is-active" href="shop.html" aria-current="page">Магазин за микоины</a>
+      <div class="side-sub">
+        <a href="#catalog">Каталог приватов</a>
+        <a href="#tools">Апгрейд и бюджет</a>
+        <a href="#economy">Экономика</a>
+        <a href="#shop-how">Как купить</a>
+      </div>
+      <a class="side-link" href="index.html#policies">Документы</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <span class="sidebar-foot-label">IP сервера</span>
+      <button class="sidebar-ip" type="button" data-copy="minox.mineserver.xyz" aria-label="Скопировать IP minox.mineserver.xyz">
+        <span>minox.mineserver.xyz</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      </button>
+      <div class="sidebar-meta">
+        <span>Версия 26.3</span>
+        <span class="sidebar-dot"></span>
+        <span>Приваты ProtectionStones</span>
+      </div>
+    </div>
+  </aside>
+
+  <main id="shop-main">
+    <section class="shop-hero" id="shop-home" aria-labelledby="shopTitle">
+      <div class="container">
+        <p class="eyebrow">Экономика · микоины</p>
+        <h1 class="shop-title" id="shopTitle">Магазин приватов <span class="text-grad">за микоины</span></h1>
+        <p class="shop-lead">
+          Восемь приватов ProtectionStones - от компактного дома до территории под мегапроект.
+          Цена зависит только от площади защиты, а при апгрейде 70% стоимости текущего привата идёт в зачёт.
+        </p>
+        <div class="shop-actions">
+          <a class="btn btn-primary" href="#catalog">Смотреть приваты</a>
+          <a class="btn btn-ghost" href="#tools">Рассчитать апгрейд</a>
+          <span class="shop-note">Микоины нельзя купить за реальные деньги. Платежей на сайте нет.</span>
+        </div>
+
+        <dl class="shop-stats">
+          <div class="shop-stat">
+            <dt>Товаров</dt>
+            <dd>8 <small>приватов</small></dd>
+          </div>
+          <div class="shop-stat">
+            <dt>Радиус</dt>
+            <dd>8–128 <small>блоков</small></dd>
+          </div>
+          <div class="shop-stat">
+            <dt>Зачёт апгрейда</dt>
+            <dd>70% <small>стоимости</small></dd>
+          </div>
+          <div class="shop-stat">
+            <dt>Курс</dt>
+            <dd>≈30 <small>блоков за микоин</small></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="catalog" aria-labelledby="catalogTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Каталог</p>
+          <h2 id="catalogTitle">Восемь приватов ProtectionStones</h2>
+          <p>Выберите радиус под свои планы. Все цены фиксированные, без скрытых доплат и подписок.</p>
+        </div>
+
+        <div class="shop-filters reveal" role="group" aria-label="Фильтр приватов по размеру">
+          <button class="shop-filter" type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button class="shop-filter" type="button" data-filter="start" aria-pressed="false">Старт · 8–24</button>
+          <button class="shop-filter" type="button" data-filter="mid" aria-pressed="false">Средние · 32–64</button>
+          <button class="shop-filter" type="button" data-filter="large" aria-pressed="false">Большие · 96–128</button>
+          <span class="shop-filter-count" id="shopCount" aria-live="polite">Показано: 8 из 8</span>
+        </div>
+
+        <div class="shop-grid" id="shopGrid"></div>
+
+        <noscript>
+          <p class="shop-catalog-note"><strong>JS выключен.</strong> Карточки не построятся, но все цены и характеристики есть в таблице в разделе «Экономика».</p>
+        </noscript>
+
+        <p class="shop-catalog-note reveal">
+          <strong>Что входит:</strong> защищённая зона ProtectionStones, настройка флагов и управление приват-блоком.
+          Покупка оформляется заявкой: администратор проверяет баланс микоинов, списывает их и выдаёт приват.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="tools" aria-labelledby="toolsTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Калькуляторы</p>
+          <h2 id="toolsTitle">Апгрейд и подбор под бюджет</h2>
+          <p>Посчитайте доплату при расширении привата или узнайте, какой радиус помещается в ваши микоины.</p>
+        </div>
+
+        <div class="shop-tools">
+          <div class="shop-tool reveal" id="upgrade">
+            <h3>Апгрейд с зачётом 70%</h3>
+            <p>Стоимость текущего привата возвращается на 70%. Доплата = цена нового минус зачёт.</p>
+            <div class="shop-calc-grid">
+              <label class="shop-field">
+                <span>Сейчас</span>
+                <select id="upgradeFrom"></select>
+              </label>
+              <label class="shop-field">
+                <span>Хочу</span>
+                <select id="upgradeTo"></select>
+              </label>
+            </div>
+            <div class="shop-result" id="upgradeResult" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="shop-tool reveal" id="budget">
+            <h3>Подбор под бюджет</h3>
+            <p>Введите бюджет в микоинах - покажем самый большой приват, который помещается, и следующий шаг.</p>
+            <form class="shop-budget-form" id="budgetForm">
+              <div class="shop-budget-row">
+                <label class="shop-field">
+                  <span>Бюджет, микоины</span>
+                  <input id="budgetInput" name="budget" type="number" min="0" max="100000" step="5" inputmode="numeric" value="140">
+                </label>
+                <button class="btn btn-primary" type="submit">Подобрать</button>
+              </div>
+              <div class="shop-result" id="budgetResult" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="economy" aria-labelledby="economyTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Экономика</p>
+          <h2 id="economyTitle">Как устроены цены</h2>
+          <p>Приват защищает квадрат со стороной 2r + 1. Поэтому цена растёт вместе с площадью, а не с радиусом.</p>
+        </div>
+
+        <div class="econ-grid">
+          <article class="econ-card reveal">
+            <span class="econ-index">01</span>
+            <h3>Микоины за ивенты</h3>
+            <p>Валюту выдают за участие в ивентах и активность сообщества. Купить микоины за деньги нельзя.</p>
+          </article>
+          <article class="econ-card reveal">
+            <span class="econ-index">02</span>
+            <h3>Цена по площади</h3>
+            <p>Ориентир - около 33 микоинов за 1000 защищённых блоков. Поэтому большой приват стоит дороже, но остаётся предсказуемым.</p>
+          </article>
+          <article class="econ-card reveal">
+            <span class="econ-index">03</span>
+            <h3>Зачёт 70%</h3>
+            <p>При переходе на больший радиус 70% цены старого привата вычитается из цены нового. Прогресс не сгорает.</p>
+          </article>
+          <article class="econ-card reveal">
+            <span class="econ-index">04</span>
+            <h3>Прозрачные цены</h3>
+            <p>Стоимость указана в микоинах и не зависит от онлайна, сезона или способа оплаты. Никаких реальных платежей.</p>
+          </article>
+        </div>
+
+        <div class="table-card reveal shop-table-card">
+          <div class="table-card-head">
+            <h3>Цены и апгрейды</h3>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table shop-price-table" id="priceTable">
+              <caption class="sr-only">Цены приватов ProtectionStones в микоинах и стоимость апгрейда с предыдущего радиуса</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Приват</th>
+                  <th scope="col">Радиус</th>
+                  <th scope="col">Зона</th>
+                  <th scope="col">Цена</th>
+                  <th scope="col">За 1000 блоков</th>
+                  <th scope="col">Апгрейд с меньшего</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-radius="8" data-price="10" data-side="17" data-area="289" data-alias="8" data-type="COAL_ORE" data-ore="#9aa6b8" data-name="Угольный приват" data-blurb="Первый приват для дома, сундуков и небольшой фермы." data-badge="Старт">
+                  <td data-label="Приват"><span class="shop-table-name"><i class="shop-ore-dot" style="--ore:#9aa6b8" aria-hidden="true"></i>Угольный приват</span></td>
+                  <td data-label="Радиус">8 блоков</td>
+                  <td data-label="Зона">17 × 17</td>
+                  <td data-label="Цена"><strong class="shop-table-price">10</strong> <span>микоинов</span></td>
+                  <td data-label="За 1000 блоков">35</td>
+                  <td data-label="Апгрейд с меньшего">—</td>
+                </tr>
+                <tr data-radius="16" data-price="35" data-side="33" data-area="1089" data-alias="16" data-type="IRON_ORE" data-ore="#d8c3a5" data-name="Железный приват" data-blurb="Дом с двором, мастерской и первыми автоматическими фермами." data-badge="">
+                  <td data-label="Приват"><span class="shop-table-name"><i class="shop-ore-dot" style="--ore:#d8c3a5" aria-hidden="true"></i>Железный приват</span></td>
+                  <td data-label="Радиус">16 блоков</td>
+                  <td data-label="Зона">33 × 33</td>
+                  <td data-label="Цена"><strong class="shop-table-price">35</strong> <span>микоинов</span></td>
+                  <td data-label="За 1000 блоков">32</td>
+                  <td data-label="Апгрейд с меньшего">28</td>
+                </tr>
+                <tr data-radius="24" data-price="80" data-side="49" data-area="2401" data-alias="24" data-type="GOLD_ORE" data-ore="#ffd45e" data-name="Золотой приват" data-blurb="База с фермами, складами и запасом места под расширение." data-badge="">
+                  <td data-label="Приват"><span class="shop-table-name"><i class="shop-ore-dot" style="--ore:#ffd45e" aria-hidden="true"></i>Золотой приват</span></td>
+                  <td data-label="Радиус">24 блока</td>
+                  <td data-label="Зона">49 × 49</td>
+                  <td data-label="Цена"><strong class="shop-table-price">80</strong> <span>микоинов</span></td>
+                  <td data-label="За 1000 блоков">33</td>
+                  <td data-label="Апгрейд с меньшего">55</td>
+                </tr>
+                <tr data-radius="32" data-price="140" data-side="65" data-area="4225" data-alias="32" data-type="REDSTONE_ORE" data-ore="#ff6b6b" data-name="Редстоуновый приват" data-blurb="Просторная база для компании, механизмов и общих проектов." data-badge="Хит" data-featured="true">
+                  <td data-label="Приват"><span class="shop-table-name"><i class="shop-ore-dot" style="--ore:#ff6b6b" aria-hidden="true"></i>Редстоуновый приват</span></td>
+                  <td data-label="Радиус">32 блока</td>
+                  <td data-label="Зона">65 × 65</td>
+                  <td data-label="Цена"><strong class="shop-table-price">140</strong> <span>микоинов</span></td>
+                  <td data-label="За 1000 блоков">33</td>
+                  <td data-label="Апгрейд с меньшего">84</td>
+                </tr>
+                <tr data-radius="48" data-price="320" data-side="97" data-area="9409" data-alias="48" data-type="LAPIS_ORE" data-ore="#5b8cff" data-name="Лазуритовый приват" data-blurb="Поселение с несколькими постройками, дорогами и фермами." data-badge="">
+                  <td data-label="Приват"><span class="shop-table-name"><i class="shop-ore-dot" style="--ore:#5b8cff" aria-hidden="true"></i>Лазуритовый приват</span></td>
+                  <td data-label="Радиус">48 блоков</td>
+                  <td data-label="Зона">97 × 97</td>
+                  <td data-label="Цена"><strong class="shop-table-price">320</strong> <span>микоинов</span></td>
+                  <td data-label="За 1000 блоков">34</td>
+                  <td data-label="Апгрейд с меньшего">222</td>
+                </tr>
+                <tr data-radius="64" data-price="560" data-side="129" data-area="16641" data-alias="64" data-type="EMERALD_ORE" data-ore="#3ddc97" data-name="Изумрудный приват" data-blurb="Большая территория под долгий проект или базу с друзьями." data-badge="">
+                  <td data-label="Приват"><span class="shop-table-name"><i class="shop-ore-dot" style="--ore:#3ddc97" aria-hidden="true"></i>Изумрудный приват</span></td>
+                  <td data-label="Радиус">64 блока</td>
+                  <td data-label="Зона">129 × 129</td>
+                  <td data-label="Цена"><strong class="shop-table-price">560</strong> <span>микоинов</span></td>
+                  <td data-label="За 1000 блоков">34</td>
+                  <td data-label="Апгрейд с меньшего">336</td>
+                </tr>
+                <tr data-radius="96" data-price="1250" data-side="193" data-area="37249" data-alias="96" data-type="DIAMOND_ORE" data-ore="#6fe6ff" data-name="Алмазный приват" data-blurb="Крупная база, общественная зона или городок на несколько игроков." data-badge="">
+                  <td data-label="Приват"><span class="shop-table-name"><i class="shop-ore-dot" style="--ore:#6fe6ff" aria-hidden="true"></i>Алмазный приват</span></td>
+                  <td data-label="Радиус">96 блоков</td>
+                  <td data-label="Зона">193 × 193</td>
+                  <td data-label="Цена"><strong class="shop-table-price">1 250</strong> <span>микоинов</span></td>
+                  <td data-label="За 1000 блоков">34</td>
+                  <td data-label="Апгрейд с меньшего">858</td>
+                </tr>
+                <tr data-radius="128" data-price="2200" data-side="257" data-area="66049" data-alias="128" data-type="NETHERITE_BLOCK" data-ore="#b18bc4" data-name="Незеритовый приват" data-blurb="Максимальный приват под мегапроект, который не помещается больше никуда." data-badge="Максимум">
+                  <td data-label="Приват"><span class="shop-table-name"><i class="shop-ore-dot" style="--ore:#b18bc4" aria-hidden="true"></i>Незеритовый приват</span></td>
+                  <td data-label="Радиус">128 блоков</td>
+                  <td data-label="Зона">257 × 257</td>
+                  <td data-label="Цена"><strong class="shop-table-price">2 200</strong> <span>микоинов</span></td>
+                  <td data-label="За 1000 блоков">33</td>
+                  <td data-label="Апгрейд с меньшего">1 325</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Цена за 1000 блоков держится в диапазоне 32–35 микоинов. Апгрейд считается от предыдущего радиуса: 70% стоимости старого привата идёт в зачёт, поэтому доплата ниже полной цены.</p>
+        </div>
+
+        <div class="value-chart reveal" id="valueChart" role="img" aria-label="Столбчатая диаграмма цен приватов: от 10 микоинов за радиус 8 до 2 200 микоинов за радиус 128"></div>
+        <p class="value-chart-caption">Высота столбца пропорциональна цене. Точные суммы - в таблице выше.</p>
+      </div>
+    </section>
+
+    <section class="section" id="shop-how" aria-labelledby="shopHowTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Порядок</p>
+          <h2 id="shopHowTitle">Как проходит покупка</h2>
+          <p>Микоины начисляются за ивенты и активность. Купить их за реальные деньги нельзя, а сайт ничего не списывает сам.</p>
+        </div>
+
+        <ol class="shop-steps">
+          <li class="shop-step reveal">
+            <span class="econ-index">01</span>
+            <h3>Выберите приват</h3>
+            <p>Сравните радиус, площадь и цену. Для расширения откройте калькулятор - он покажет доплату с зачётом 70%.</p>
+          </li>
+          <li class="shop-step reveal">
+            <span class="econ-index">02</span>
+            <h3>Скопируйте заявку</h3>
+            <p>В карточке товара нажмите «Скопировать заявку», добавьте свой ник и отправьте её в Discord или Telegram.</p>
+          </li>
+          <li class="shop-step reveal">
+            <span class="econ-index">03</span>
+            <h3>Получите приват</h3>
+            <p>Администратор проверит баланс, спишет микоины и выдаст приват ProtectionStones. После выдачи блок активируется на сервере.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Minox - на главную">
+            <svg class="brand-mark" viewBox="0 0 29 7" shape-rendering="crispEdges" aria-hidden="true"><use href="#minox-wordmark"/></svg>
+          </a>
+          <p>Ванильное выживание с приватами ProtectionStones, домами и ивентами. Версия 26.3, IP minox.mineserver.xyz.</p>
+          <button class="footer-ip" type="button" data-copy="minox.mineserver.xyz">
+            <span>minox.mineserver.xyz</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          </button>
+        </div>
+
+        <div>
+          <h3>Разделы</h3>
+          <ul class="footer-links">
+            <li><a href="index.html#join">Как начать</a></li>
+            <li><a href="index.html#rules">Правила</a></li>
+            <li><a href="index.html#donate">Донат</a></li>
+            <li><a href="shop.html">Магазин за микоины</a></li>
+            <li><a href="index.html#faq">Q/A</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Документы</h3>
+          <ul class="footer-links">
+            <li><a href="index.html#policy-privacy">Политика конфиденциальности</a></li>
+            <li><a href="index.html#policy-terms">Пользовательское соглашение</a></li>
+            <li><a href="index.html#policy-private">Политика приватности</a></li>
+            <li><a href="index.html#rules">Правила сервера</a></li>
+          </ul>
+          <div class="footer-meta">Версия 26.3</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-legal">
+          <span>&copy; 2026 Minox. Все права защищены.</span>
+          <a class="footer-legal-link" href="index.html#policy-privacy">Политика конфиденциальности</a>
+          <a class="footer-legal-link" href="index.html#policy-terms">Пользовательское соглашение</a>
+          <a class="footer-legal-link" href="index.html#faq">Q/A</a>
+        </div>
+        <div class="footer-social">
+          <a class="social-link" href="https://t.me/MinoxMinecraft" target="_blank" rel="noopener noreferrer" aria-label="Telegram @MinoxMinecraft">
+            <img src="assets/telegram.svg" alt="" width="18" height="18" loading="lazy">
+            <span>@MinoxMinecraft</span>
+          </a>
+          <a class="social-link" href="https://discord.gg/kBCXcxZAs4" target="_blank" rel="noopener noreferrer" aria-label="Discord сервер Minox">
+            <img src="assets/discord.svg" alt="" width="18" height="18" loading="lazy">
+            <span>Discord</span>
+          </a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">Не связан с Mojang Studios или Microsoft. Minecraft - товарный знак Mojang Studios.</p>
+      <p class="footer-credit">Сайт был сделан vunya100 при поддержке Arnimaz21.</p>
+    </div>
+  </footer>
+
+  <nav class="mobile-dock" aria-label="Мобильная навигация">
+    <a class="mobile-dock-link" href="index.html"><span aria-hidden="true">01</span>Главная</a>
+    <a class="mobile-dock-link" href="index.html#rules"><span aria-hidden="true">02</span>Правила</a>
+    <a class="mobile-dock-link is-active" href="shop.html" aria-current="page"><span aria-hidden="true">03</span>Магазин</a>
+    <a class="mobile-dock-link" href="index.html#donate"><span aria-hidden="true">04</span>Донат</a>
+  </nav>
+
+  <dialog class="policy-modal shop-modal" id="shopModal" aria-labelledby="shopModalTitle">
+    <div class="policy-modal-inner">
+      <div class="policy-modal-head">
+        <div class="shop-dialog-heading">
+          <span class="shop-dialog-ore" id="shopDialogOre" aria-hidden="true"></span>
+          <div>
+            <span class="eyebrow">Товар</span>
+            <h2 id="shopModalTitle">Приват</h2>
+            <p class="shop-dialog-sub" id="shopDialogSub"></p>
+          </div>
+        </div>
+        <button class="modal-close" type="button" data-shop-close aria-label="Закрыть карточку товара">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="policy-modal-body shop-dialog-body">
+        <div class="shop-dialog-price">
+          <strong id="shopDialogPrice">0</strong>
+          <span>микоинов</span>
+        </div>
+        <ul class="shop-dialog-list" id="shopDialogFacts"></ul>
+        <p class="shop-dialog-note" id="shopDialogNote"></p>
+        <div class="shop-dialog-actions">
+          <button class="btn btn-primary btn-small" id="shopCopyRequest" type="button">Скопировать заявку</button>
+          <a class="btn btn-ghost btn-small" href="https://discord.gg/kBCXcxZAs4" target="_blank" rel="noopener noreferrer">Discord</a>
+          <button class="btn btn-ghost btn-small" type="button" data-shop-close>Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="policy-modal settings-modal" id="settingsModal" aria-labelledby="settingsTitle">
+    <div class="policy-modal-inner">
+      <div class="policy-modal-head">
+        <div>
+          <span class="eyebrow">Настройки</span>
+          <h2 id="settingsTitle">Настройки сайта</h2>
+        </div>
+        <button class="modal-close" type="button" data-settings-close aria-label="Закрыть настройки">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="policy-modal-body">
+        <p class="settings-lead">Всё сохраняется в этом браузере и не отправляется на сервер.</p>
+        <ul class="settings-list">
+          <li>
+            <label class="settings-row">
+              <span><strong>Снегопад</strong><small>Падающий снег поверх страницы.</small></span>
+              <span class="switch"><input id="settingSnow" type="checkbox" checked><span class="switch-track" aria-hidden="true"></span></span>
+            </label>
+          </li>
+          <li>
+            <label class="settings-row">
+              <span><strong>Метель</strong><small>Сильный ветер и больше снега.</small></span>
+              <span class="switch"><input id="settingBlizzard" type="checkbox"><span class="switch-track" aria-hidden="true"></span></span>
+            </label>
+          </li>
+          <li>
+            <label class="settings-row">
+              <span><strong>Анимации</strong><small>Плавные переходы и появление блоков.</small></span>
+              <span class="switch"><input id="settingMotion" type="checkbox" checked><span class="switch-track" aria-hidden="true"></span></span>
+            </label>
+          </li>
+        </ul>
+        <div class="settings-actions">
+          <button class="btn btn-ghost btn-small" id="settingsReset" type="button">Сбросить</button>
+          <button class="btn btn-primary btn-small" type="button" data-settings-close>Готово</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Наверх">
+    <span aria-hidden="true"></span>
+  </button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/app.js?v=3.9"></script>
+  <script src="assets/shop.js?v=3.9"></script>
+  <script src="assets/winter.js?v=3.9"></script>
+</body>
+</html>

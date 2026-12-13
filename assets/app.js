@@ -1,8 +1,8 @@
 (() => {
   'use strict';
 
-  const $ = (selector, root = document) => root.querySelector(selector);
-  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const $ = (selector, root = document) => (root || document).querySelector(selector);
+  const $$ = (selector, root = document) => Array.from((root || document).querySelectorAll(selector));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const HOST = 'minox.mineserver.xyz';
   const API_PRIMARY = 'https://api.mcstatus.io/v2/status/java/' + encodeURIComponent(HOST);
@@ -207,18 +207,20 @@
 
   let activeTabName = 'donate';
   const spyLinks = $$('.side-link[href^="#"]');
+  const navSpyLinks = $$('.topnav a[href^="#"], .mobile-dock-link[href^="#"]');
   const spySections = spyLinks
     .map((link) => $(link.getAttribute('href')))
     .filter(Boolean);
 
   if ('IntersectionObserver' in window && spySections.length) {
+    const allSpyLinks = spyLinks.concat(navSpyLinks);
     const spyObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) {
           return;
         }
         const hash = '#' + entry.target.id;
-        spyLinks.forEach((link) => {
+        allSpyLinks.forEach((link) => {
           link.classList.toggle('is-active', link.getAttribute('href') === hash);
         });
       });
@@ -316,6 +318,8 @@
   const rulesSearch = $('#rulesSearch');
   const rulesSearchClear = $('#rulesSearchClear');
   const rulesSearchCount = $('#rulesSearchCount');
+  const rulesEmpty = $('#rulesEmpty');
+  const rulesHint = $('#rulesHint');
 
   function normalizeRuleText(value) {
     return value.toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
@@ -350,11 +354,20 @@
     if (rulesSearchClear) {
       rulesSearchClear.hidden = !active;
     }
+    if (rulesHint) {
+      rulesHint.hidden = active;
+    }
+    if (toggleAllBtn) {
+      toggleAllBtn.hidden = active;
+    }
+    if (rulesEmpty) {
+      rulesEmpty.hidden = !(active && visible === 0);
+    }
     if (rulesSearchCount) {
       if (!active) {
         rulesSearchCount.textContent = '';
       } else if (visible === 0) {
-        rulesSearchCount.textContent = 'Ничего не найдено';
+        rulesSearchCount.textContent = 'Найдено правил: 0';
       } else {
         rulesSearchCount.textContent = 'Найдено правил: ' + visible;
       }
@@ -796,20 +809,22 @@
     }
   }
 
-  status.refresh?.addEventListener('click', loadStatus);
-  loadStatus();
+  if (status.card) {
+    status.refresh?.addEventListener('click', loadStatus);
+    loadStatus();
 
-  window.setInterval(() => {
-    if (document.visibilityState === 'visible') {
-      loadStatus();
-    }
-  }, 60000);
+    window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        loadStatus();
+      }
+    }, 60000);
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && Date.now() - statusLastAt > 60000) {
-      loadStatus();
-    }
-  });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && Date.now() - statusLastAt > 60000) {
+        loadStatus();
+      }
+    });
+  }
 
   const tabButtons = $$('.tab-btn');
   const tabPanels = $$('.tab-panel');
@@ -933,7 +948,9 @@
       openPolicies(button.getAttribute('data-policy-open'));
     });
   });
-  $('[data-policy-close]', policyDialog)?.addEventListener('click', closePolicies);
+  if (policyDialog) {
+    $('[data-policy-close]', policyDialog)?.addEventListener('click', closePolicies);
+  }
   policyDialog?.addEventListener('click', (event) => {
     if (event.target === policyDialog) {
       closePolicies();
@@ -990,7 +1007,9 @@
       openFaq();
     });
   });
-  $('[data-faq-close]', faqDialog)?.addEventListener('click', closeFaq);
+  if (faqDialog) {
+    $('[data-faq-close]', faqDialog)?.addEventListener('click', closeFaq);
+  }
   faqDialog?.addEventListener('click', (event) => {
     if (event.target === faqDialog) {
       closeFaq();
@@ -1002,6 +1021,154 @@
       faqTrigger.focus();
     }
   });
+
+  // Deep link from the shop page: index.html#faq opens the Q/A dialog.
+  function openDeepLink() {
+    if (window.location.hash === '#faq') {
+      openFaq();
+    }
+  }
+
+  window.setTimeout(openDeepLink, 120);
+  window.addEventListener('hashchange', openDeepLink);
+
+  const settingsDialog = $('#settingsModal');
+  const settingsToggle = $('#settingsToggle');
+  const settingsSnow = $('#settingSnow');
+  const settingsBlizzard = $('#settingBlizzard');
+  const settingsMotion = $('#settingMotion');
+  const settingsReset = $('#settingsReset');
+  let settingsTrigger = null;
+
+  const settingsStore = {
+    get(key, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : value === 'on';
+      } catch (error) {
+        return fallback;
+      }
+    },
+    set(key, value) {
+      try {
+        localStorage.setItem(key, value ? 'on' : 'off');
+      } catch (error) {}
+    },
+    clear() {
+      try {
+        ['minox:snow', 'minox:blizzard', 'minox:motion'].forEach((key) => localStorage.removeItem(key));
+      } catch (error) {}
+    },
+  };
+
+  function applyMotion(enabled) {
+    document.documentElement.classList.toggle('no-motion', !enabled);
+    snowApi()?.setMotion?.(enabled);
+  }
+
+  function snowApi() {
+    return window.MinoxSnow || null;
+  }
+
+  function syncSnowControls() {
+    if (settingsBlizzard) {
+      settingsBlizzard.disabled = Boolean(settingsSnow && !settingsSnow.checked);
+    }
+  }
+
+  function openSettings() {
+    if (!settingsDialog) {
+      return;
+    }
+    settingsTrigger = document.activeElement;
+    const snow = snowApi();
+    if (settingsSnow) {
+      settingsSnow.checked = snow ? snow.enabled : settingsStore.get('minox:snow', true);
+    }
+    if (settingsBlizzard) {
+      settingsBlizzard.checked = snow ? snow.blizzard : settingsStore.get('minox:blizzard', false);
+    }
+    if (settingsMotion) {
+      settingsMotion.checked = settingsStore.get('minox:motion', true);
+    }
+    syncSnowControls();
+    if (typeof settingsDialog.showModal === 'function') {
+      if (!settingsDialog.open) {
+        settingsDialog.showModal();
+      }
+    } else {
+      settingsDialog.setAttribute('open', '');
+    }
+    document.body.classList.add('modal-open');
+    window.setTimeout(() => $('.modal-close', settingsDialog)?.focus(), 60);
+  }
+
+  function closeSettings() {
+    if (!settingsDialog) {
+      return;
+    }
+    if (typeof settingsDialog.close === 'function' && settingsDialog.open) {
+      settingsDialog.close();
+    } else {
+      settingsDialog.removeAttribute('open');
+    }
+    document.body.classList.remove('modal-open');
+  }
+
+  settingsToggle?.addEventListener('click', (event) => {
+    event.preventDefault();
+    openSettings();
+  });
+  $$('[data-settings-close]').forEach((button) => {
+    button.addEventListener('click', closeSettings);
+  });
+  settingsDialog?.addEventListener('click', (event) => {
+    if (event.target === settingsDialog) {
+      closeSettings();
+    }
+  });
+  settingsDialog?.addEventListener('close', () => {
+    document.body.classList.remove('modal-open');
+    if (settingsTrigger && typeof settingsTrigger.focus === 'function') {
+      settingsTrigger.focus();
+    }
+  });
+
+  settingsSnow?.addEventListener('change', () => {
+    settingsStore.set('minox:snow', settingsSnow.checked);
+    syncSnowControls();
+    snowApi()?.setEnabled?.(settingsSnow.checked);
+    showToast(settingsSnow.checked ? 'Снегопад включён.' : 'Снегопад выключен.');
+  });
+  settingsBlizzard?.addEventListener('change', () => {
+    settingsStore.set('minox:blizzard', settingsBlizzard.checked);
+    snowApi()?.set?.(settingsBlizzard.checked);
+    showToast(settingsBlizzard.checked ? 'Метель включена.' : 'Метель выключена.');
+  });
+  settingsMotion?.addEventListener('change', () => {
+    settingsStore.set('minox:motion', settingsMotion.checked);
+    applyMotion(settingsMotion.checked);
+  });
+  settingsReset?.addEventListener('click', () => {
+    if (settingsSnow) {
+      settingsSnow.checked = true;
+    }
+    if (settingsBlizzard) {
+      settingsBlizzard.checked = false;
+    }
+    if (settingsMotion) {
+      settingsMotion.checked = true;
+    }
+    syncSnowControls();
+    snowApi()?.setEnabled?.(true);
+    snowApi()?.set?.(false);
+    applyMotion(true);
+    settingsStore.clear();
+    showToast('Настройки сброшены.');
+  });
+
+  applyMotion(settingsStore.get('minox:motion', true));
+  syncSnowControls();
 
   function openGameDialog(dialog) {
     if (!dialog) {
@@ -1918,10 +2085,6 @@
     closeGameDialog(eggsDialog);
   }
 
-  $$('[data-eggs-open]').forEach((button) => {
-    button.addEventListener('click', () => openEggs());
-  });
-
   $('[data-eggs-close]', eggsDialog)?.addEventListener('click', closeEggs);
   eggsDialog?.addEventListener('close', () => {
     if (!document.querySelector('dialog[open]')) {
@@ -1975,6 +2138,12 @@
     } else if (eggBuffer.endsWith('2048')) {
       eggBuffer = '';
       window.MinoxGames?.open('2048');
+    } else if (eggBuffer.endsWith('pong')) {
+      eggBuffer = '';
+      window.MinoxGames?.open('pong');
+    } else if (eggBuffer.endsWith('flappy')) {
+      eggBuffer = '';
+      window.MinoxGames?.open('flappy');
     } else if (eggBuffer.endsWith('code')) {
       eggBuffer = '';
       openEggs();

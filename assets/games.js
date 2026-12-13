@@ -1355,6 +1355,811 @@
   });
 
   /* ------------------------------------------------------------------ */
+  /* Пинг-понг                                                           */
+  /* ------------------------------------------------------------------ */
+
+  const pongDialog = $('#pongModal');
+  const pongCanvas = $('#pongCanvas');
+  const pongCtx = pongCanvas ? pongCanvas.getContext('2d') : null;
+  const pongScoreEl = $('#pongScore');
+  const pongRivalEl = $('#pongRival');
+  const pongStateEl = $('#pongState');
+  const pongPauseBtn = $('#pongPause');
+  const pongRestartBtn = $('#pongRestart');
+
+  const PONG_PADDLE_W = 10;
+  const PONG_PADDLE_H = 70;
+  const PONG_MARGIN = 18;
+  const PONG_BALL_R = 7;
+  const PONG_TARGET = 7;
+
+  let pongPlayerY = 0;
+  let pongRivalY = 0;
+  let pongBallX = 0;
+  let pongBallY = 0;
+  let pongBallVX = 0;
+  let pongBallVY = 0;
+  let pongPlayerScore = 0;
+  let pongRivalScore = 0;
+  let pongRunning = false;
+  let pongPaused = false;
+  let pongOver = false;
+  let pongRaf = 0;
+  let pongLast = 0;
+  let pongKeys = { up: false, down: false };
+  let pongTouch = { up: false, down: false };
+
+  function pongSetState(text) {
+    if (pongStateEl) {
+      pongStateEl.textContent = text;
+    }
+  }
+
+  function pongUpdateHud() {
+    if (pongScoreEl) {
+      pongScoreEl.textContent = String(pongPlayerScore);
+    }
+    if (pongRivalEl) {
+      pongRivalEl.textContent = String(pongRivalScore);
+    }
+  }
+
+  function pongCenter() {
+    if (!pongCanvas) {
+      return;
+    }
+    pongPlayerY = (pongCanvas.height - PONG_PADDLE_H) / 2;
+    pongRivalY = (pongCanvas.height - PONG_PADDLE_H) / 2;
+    pongBallX = pongCanvas.width / 2;
+    pongBallY = pongCanvas.height / 2;
+    pongBallVX = 0;
+    pongBallVY = 0;
+  }
+
+  function pongReset() {
+    pongPlayerScore = 0;
+    pongRivalScore = 0;
+    pongRunning = false;
+    pongPaused = false;
+    pongOver = false;
+    pongKeys = { up: false, down: false };
+    pongTouch = { up: false, down: false };
+    pongCenter();
+    pongUpdateHud();
+    pongSetState('W/S, стрелки или кнопки - старт');
+    if (pongPauseBtn) {
+      pongPauseBtn.textContent = 'Пауза';
+    }
+    pongDraw();
+  }
+
+  function pongServe(direction) {
+    if (!pongCanvas) {
+      return;
+    }
+    pongBallX = pongCanvas.width / 2;
+    pongBallY = pongCanvas.height / 2;
+    const angle = Math.random() * 0.5 - 0.25;
+    const speed = 4.6;
+    pongBallVX = (direction || (Math.random() < 0.5 ? -1 : 1)) * speed * Math.cos(angle);
+    pongBallVY = speed * Math.sin(angle);
+    pongRunning = true;
+    pongPaused = false;
+    pongSetState('Игра');
+    if (pongPauseBtn) {
+      pongPauseBtn.textContent = 'Пауза';
+    }
+  }
+
+  function pongStart() {
+    if (pongOver) {
+      return;
+    }
+    if (pongRunning) {
+      pongTogglePause();
+      return;
+    }
+    pongServe(Math.random() < 0.5 ? -1 : 1);
+  }
+
+  function pongTogglePause() {
+    if (pongOver) {
+      return;
+    }
+    if (!pongRunning) {
+      pongServe(Math.random() < 0.5 ? -1 : 1);
+      return;
+    }
+    pongPaused = !pongPaused;
+    pongSetState(pongPaused ? 'Пауза' : 'Игра');
+    if (pongPauseBtn) {
+      pongPauseBtn.textContent = pongPaused ? 'Продолжить' : 'Пауза';
+    }
+    pongLast = performance.now();
+  }
+
+  function pongRestart() {
+    pongReset();
+    pongServe(Math.random() < 0.5 ? -1 : 1);
+    pongCanvas?.focus();
+  }
+
+  function pongPoint(playerScored) {
+    if (playerScored) {
+      pongPlayerScore += 1;
+    } else {
+      pongRivalScore += 1;
+    }
+    pongUpdateHud();
+    if (pongPlayerScore >= PONG_TARGET || pongRivalScore >= PONG_TARGET) {
+      pongOver = true;
+      pongRunning = false;
+      pongPaused = false;
+      pongSetState(pongPlayerScore >= PONG_TARGET ? 'Вы победили! Enter - заново' : 'Соперник победил. Enter - заново');
+      return;
+    }
+    pongRunning = false;
+    pongPaused = false;
+    pongCenter();
+    pongSetState(playerScored ? 'Очко! Пробел или тап - подача' : 'Пропустили. Пробел или тап - подача');
+    if (pongPauseBtn) {
+      pongPauseBtn.textContent = 'Пауза';
+    }
+  }
+
+  function pongUpdate(dt) {
+    if (!pongCanvas) {
+      return;
+    }
+    const width = pongCanvas.width;
+    const height = pongCanvas.height;
+    const paddleSpeed = 6 * dt;
+    if (pongKeys.up || pongTouch.up) {
+      pongPlayerY -= paddleSpeed;
+    }
+    if (pongKeys.down || pongTouch.down) {
+      pongPlayerY += paddleSpeed;
+    }
+    pongPlayerY = clamp(pongPlayerY, 0, height - PONG_PADDLE_H);
+
+    if (!pongRunning || pongPaused) {
+      return;
+    }
+
+    const rivalCenter = pongRivalY + PONG_PADDLE_H / 2;
+    const aiSpeed = 3.4 * dt;
+    if (pongBallVX > 0) {
+      if (rivalCenter < pongBallY - 6) {
+        pongRivalY += aiSpeed;
+      } else if (rivalCenter > pongBallY + 6) {
+        pongRivalY -= aiSpeed;
+      }
+    } else {
+      const center = (height - PONG_PADDLE_H) / 2;
+      if (Math.abs(pongRivalY - center) > 2) {
+        pongRivalY += Math.sign(center - pongRivalY) * aiSpeed * 0.35;
+      }
+    }
+    pongRivalY = clamp(pongRivalY, 0, height - PONG_PADDLE_H);
+
+    const prevX = pongBallX;
+    pongBallX += pongBallVX * dt;
+    pongBallY += pongBallVY * dt;
+
+    if (pongBallY < PONG_BALL_R) {
+      pongBallY = PONG_BALL_R;
+      pongBallVY = Math.abs(pongBallVY);
+    } else if (pongBallY > height - PONG_BALL_R) {
+      pongBallY = height - PONG_BALL_R;
+      pongBallVY = -Math.abs(pongBallVY);
+    }
+
+    const leftFace = PONG_MARGIN + PONG_PADDLE_W;
+    const rightFace = width - PONG_MARGIN - PONG_PADDLE_W;
+
+    if (
+      pongBallVX < 0 &&
+      pongBallX - PONG_BALL_R <= leftFace &&
+      pongBallX >= PONG_MARGIN - 10 &&
+      prevX - PONG_BALL_R >= leftFace - 8 &&
+      pongBallY + PONG_BALL_R >= pongPlayerY &&
+      pongBallY - PONG_BALL_R <= pongPlayerY + PONG_PADDLE_H
+    ) {
+      const speed = Math.min(Math.hypot(pongBallVX, pongBallVY) * 1.035, 9.2);
+      const offset = clamp((pongBallY - (pongPlayerY + PONG_PADDLE_H / 2)) / (PONG_PADDLE_H / 2), -1, 1);
+      const angle = offset * 0.9;
+      pongBallX = leftFace + PONG_BALL_R;
+      pongBallVX = Math.cos(angle) * speed;
+      pongBallVY = Math.sin(angle) * speed;
+    }
+
+    if (
+      pongBallVX > 0 &&
+      pongBallX + PONG_BALL_R >= rightFace &&
+      pongBallX <= width - PONG_MARGIN + 10 &&
+      prevX + PONG_BALL_R <= rightFace + 8 &&
+      pongBallY + PONG_BALL_R >= pongRivalY &&
+      pongBallY - PONG_BALL_R <= pongRivalY + PONG_PADDLE_H
+    ) {
+      const speed = Math.min(Math.hypot(pongBallVX, pongBallVY) * 1.02, 9);
+      const offset = clamp((pongBallY - (pongRivalY + PONG_PADDLE_H / 2)) / (PONG_PADDLE_H / 2), -1, 1);
+      const angle = Math.PI - offset * 0.9;
+      pongBallX = rightFace - PONG_BALL_R;
+      pongBallVX = -Math.cos(angle) * speed;
+      pongBallVY = Math.sin(angle) * speed;
+    }
+
+    if (pongBallX < -PONG_BALL_R * 2) {
+      pongPoint(false);
+    } else if (pongBallX > width + PONG_BALL_R * 2) {
+      pongPoint(true);
+    }
+  }
+
+  function pongDraw() {
+    if (!pongCtx || !pongCanvas) {
+      return;
+    }
+    const ctx = pongCtx;
+    const width = pongCanvas.width;
+    const height = pongCanvas.height;
+    ctx.clearRect(0, 0, width, height);
+
+    const bg = ctx.createLinearGradient(0, 0, 0, height);
+    bg.addColorStop(0, '#07172c');
+    bg.addColorStop(1, '#04101f');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.save();
+    ctx.setLineDash([6, 10]);
+    ctx.strokeStyle = 'rgba(94, 220, 255, 0.14)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(width / 2, 10);
+    ctx.lineTo(width / 2, height - 10);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = 'rgba(148, 190, 255, 0.09)';
+    ctx.font = '600 62px "Golos Text", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(pongPlayerScore), width / 2 - 70, height / 2);
+    ctx.fillText(String(pongRivalScore), width / 2 + 70, height / 2);
+
+    ctx.fillStyle = '#5edcff';
+    ctx.shadowColor = 'rgba(94, 220, 255, 0.7)';
+    ctx.shadowBlur = 12;
+    drawRoundRect(ctx, PONG_MARGIN, pongPlayerY, PONG_PADDLE_W, PONG_PADDLE_H, 5);
+    ctx.fill();
+
+    ctx.fillStyle = '#b18cff';
+    ctx.shadowColor = 'rgba(177, 140, 255, 0.65)';
+    drawRoundRect(ctx, width - PONG_MARGIN - PONG_PADDLE_W, pongRivalY, PONG_PADDLE_W, PONG_PADDLE_H, 5);
+    ctx.fill();
+
+    ctx.fillStyle = '#ffd45e';
+    ctx.shadowColor = 'rgba(255, 212, 94, 0.85)';
+    ctx.shadowBlur = 16;
+    ctx.beginPath();
+    ctx.arc(pongBallX, pongBallY, PONG_BALL_R, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    if (pongPaused || pongOver) {
+      ctx.fillStyle = 'rgba(2, 8, 18, 0.62)';
+      ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = '#eaf6ff';
+      ctx.font = '600 20px "Golos Text", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const label = pongOver
+        ? (pongPlayerScore >= PONG_TARGET ? 'Вы победили' : 'Соперник победил')
+        : 'Пауза';
+      ctx.fillText(label, width / 2, height / 2);
+    }
+  }
+
+  function pongLoop(now) {
+    if (!pongDialog?.open) {
+      pongRaf = 0;
+      return;
+    }
+    const dt = clamp((now - pongLast) / 16.6667, 0.2, 2.4);
+    pongLast = now;
+    pongUpdate(dt);
+    pongDraw();
+    pongRaf = requestAnimationFrame(pongLoop);
+  }
+
+  function openPong() {
+    if (!pongDialog) {
+      return;
+    }
+    openGame(pongDialog);
+    pongReset();
+    pongLast = performance.now();
+    if (!pongRaf) {
+      pongRaf = requestAnimationFrame(pongLoop);
+    }
+    window.setTimeout(() => pongCanvas?.focus(), 80);
+  }
+
+  function closePong() {
+    pongRunning = false;
+    pongKeys = { up: false, down: false };
+    pongTouch = { up: false, down: false };
+    if (pongRaf) {
+      cancelAnimationFrame(pongRaf);
+      pongRaf = 0;
+    }
+    closeGame(pongDialog);
+  }
+
+  function pongSetPaddleFromClient(clientY) {
+    if (!pongCanvas) {
+      return;
+    }
+    const rect = pongCanvas.getBoundingClientRect();
+    const y = (clientY - rect.top) * (pongCanvas.height / rect.height);
+    pongPlayerY = clamp(y - PONG_PADDLE_H / 2, 0, pongCanvas.height - PONG_PADDLE_H);
+  }
+
+  pongRestartBtn?.addEventListener('click', pongRestart);
+  pongPauseBtn?.addEventListener('click', pongTogglePause);
+  $('[data-pong-close]', pongDialog)?.addEventListener('click', closePong);
+  onDialogClose(pongDialog, () => {
+    pongRunning = false;
+    pongKeys = { up: false, down: false };
+    pongTouch = { up: false, down: false };
+    if (pongRaf) {
+      cancelAnimationFrame(pongRaf);
+      pongRaf = 0;
+    }
+  });
+
+  pongDialog?.addEventListener('keydown', (event) => {
+    const key = event.key.toLowerCase();
+    if (key === 'arrowup' || key === 'w') {
+      event.preventDefault();
+      pongKeys.up = true;
+      if (!pongRunning && !pongOver) {
+        pongServe(Math.random() < 0.5 ? -1 : 1);
+      }
+    } else if (key === 'arrowdown' || key === 's') {
+      event.preventDefault();
+      pongKeys.down = true;
+      if (!pongRunning && !pongOver) {
+        pongServe(Math.random() < 0.5 ? -1 : 1);
+      }
+    } else if (event.key === ' ') {
+      event.preventDefault();
+      if (pongOver) {
+        pongRestart();
+      } else if (!pongRunning) {
+        pongServe(Math.random() < 0.5 ? -1 : 1);
+      } else {
+        pongTogglePause();
+      }
+    } else if (key === 'p') {
+      event.preventDefault();
+      pongTogglePause();
+    } else if (event.key === 'Enter' && pongOver) {
+      event.preventDefault();
+      pongRestart();
+    }
+  });
+
+  pongDialog?.addEventListener('keyup', (event) => {
+    const key = event.key.toLowerCase();
+    if (key === 'arrowup' || key === 'w') {
+      pongKeys.up = false;
+    } else if (key === 'arrowdown' || key === 's') {
+      pongKeys.down = false;
+    }
+  });
+
+  pongCanvas?.addEventListener('pointermove', (event) => {
+    pongSetPaddleFromClient(event.clientY);
+  });
+
+  pongCanvas?.addEventListener('pointerdown', (event) => {
+    pongSetPaddleFromClient(event.clientY);
+    if (pongOver) {
+      return;
+    }
+    if (!pongRunning) {
+      pongServe(Math.random() < 0.5 ? -1 : 1);
+    }
+  });
+
+  const pongTouchButtons = $$('[data-pong-dir]', pongDialog);
+  pongTouchButtons.forEach((button) => {
+    const dir = button.getAttribute('data-pong-dir');
+    const press = (event) => {
+      event.preventDefault();
+      if (dir === 'up') {
+        pongTouch.up = true;
+      } else {
+        pongTouch.down = true;
+      }
+      if (!pongRunning && !pongOver) {
+        pongServe(Math.random() < 0.5 ? -1 : 1);
+      }
+    };
+    const release = () => {
+      if (dir === 'up') {
+        pongTouch.up = false;
+      } else {
+        pongTouch.down = false;
+      }
+    };
+    button.addEventListener('pointerdown', press);
+    button.addEventListener('pointerup', release);
+    button.addEventListener('pointercancel', release);
+    button.addEventListener('pointerleave', release);
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Флаппи                                                              */
+  /* ------------------------------------------------------------------ */
+
+  const flappyDialog = $('#flappyModal');
+  const flappyCanvas = $('#flappyCanvas');
+  const flappyCtx = flappyCanvas ? flappyCanvas.getContext('2d') : null;
+  const flappyScoreEl = $('#flappyScore');
+  const flappyBestEl = $('#flappyBest');
+  const flappyStateEl = $('#flappyState');
+  const flappyPauseBtn = $('#flappyPause');
+  const flappyRestartBtn = $('#flappyRestart');
+
+  const FLAPPY_GAP = 134;
+  const FLAPPY_PIPE_W = 54;
+  const FLAPPY_GROUND = 30;
+  const FLAPPY_GRAVITY = 0.42;
+  const FLAPPY_FLAP = -6.6;
+  const FLAPPY_SPEED = 2.35;
+  const FLAPPY_BIRD_R = 10;
+  const FLAPPY_BIRD_X = 92;
+
+  let flappyBirdY = 0;
+  let flappyBirdVY = 0;
+  let flappyPipes = [];
+  let flappyScore = 0;
+  let flappyBest = 0;
+  let flappyRunning = false;
+  let flappyPaused = false;
+  let flappyOver = false;
+  let flappyRaf = 0;
+  let flappyLast = 0;
+  let flappyWing = 0;
+
+  try {
+    flappyBest = Number(window.localStorage.getItem('minox:flappy')) || 0;
+  } catch (error) {
+    flappyBest = 0;
+  }
+
+  function flappySetState(text) {
+    if (flappyStateEl) {
+      flappyStateEl.textContent = text;
+    }
+  }
+
+  function flappyUpdateHud() {
+    if (flappyScoreEl) {
+      flappyScoreEl.textContent = String(flappyScore);
+    }
+    if (flappyBestEl) {
+      flappyBestEl.textContent = String(flappyBest);
+    }
+  }
+
+  function flappySpawnPipe(x) {
+    if (!flappyCanvas) {
+      return;
+    }
+    const minTop = 60;
+    const maxTop = flappyCanvas.height - FLAPPY_GROUND - FLAPPY_GAP - 60;
+    const gapY = minTop + Math.random() * Math.max(1, maxTop - minTop);
+    flappyPipes.push({ x, gapY, scored: false });
+  }
+
+  function flappyReset() {
+    if (!flappyCanvas) {
+      return;
+    }
+    flappyBirdY = flappyCanvas.height * 0.42;
+    flappyBirdVY = 0;
+    flappyPipes = [];
+    flappyScore = 0;
+    flappyRunning = false;
+    flappyPaused = false;
+    flappyOver = false;
+    flappyWing = 0;
+    flappyUpdateHud();
+    flappySetState('Пробел, клик или тап - старт');
+    if (flappyPauseBtn) {
+      flappyPauseBtn.textContent = 'Пауза';
+    }
+    flappyDraw();
+  }
+
+  function flappyFlap() {
+    if (!flappyCanvas) {
+      return;
+    }
+    if (flappyOver) {
+      flappyRestart();
+      return;
+    }
+    if (!flappyRunning) {
+      flappyRunning = true;
+      flappyPaused = false;
+      flappyBirdVY = FLAPPY_FLAP;
+      flappySpawnPipe(flappyCanvas.width + 30);
+      flappySpawnPipe(flappyCanvas.width + 230);
+      flappySetState('Игра');
+      if (flappyPauseBtn) {
+        flappyPauseBtn.textContent = 'Пауза';
+      }
+      return;
+    }
+    if (flappyPaused) {
+      return;
+    }
+    flappyBirdVY = FLAPPY_FLAP;
+    flappyWing = 1;
+  }
+
+  function flappyTogglePause() {
+    if (!flappyRunning || flappyOver) {
+      if (!flappyRunning && !flappyOver) {
+        flappyFlap();
+      }
+      return;
+    }
+    flappyPaused = !flappyPaused;
+    flappySetState(flappyPaused ? 'Пауза' : 'Игра');
+    if (flappyPauseBtn) {
+      flappyPauseBtn.textContent = flappyPaused ? 'Продолжить' : 'Пауза';
+    }
+    flappyLast = performance.now();
+  }
+
+  function flappyRestart() {
+    flappyReset();
+    flappyFlap();
+    flappyCanvas?.focus();
+  }
+
+  function flappyEnd() {
+    flappyOver = true;
+    flappyRunning = false;
+    flappyPaused = false;
+    if (flappyScore > flappyBest) {
+      flappyBest = flappyScore;
+      try {
+        window.localStorage.setItem('minox:flappy', String(flappyBest));
+      } catch (error) {
+        /* storage может быть недоступен */
+      }
+    }
+    flappyUpdateHud();
+    flappySetState('Игра окончена. Пробел или Enter - заново');
+    if (flappyPauseBtn) {
+      flappyPauseBtn.textContent = 'Пауза';
+    }
+  }
+
+  function flappyUpdate(dt) {
+    if (!flappyCanvas) {
+      return;
+    }
+    const width = flappyCanvas.width;
+    const height = flappyCanvas.height;
+    if (flappyWing > 0) {
+      flappyWing = Math.max(0, flappyWing - 0.08 * dt);
+    }
+    if (!flappyRunning || flappyPaused || flappyOver) {
+      return;
+    }
+
+    flappyBirdVY += FLAPPY_GRAVITY * dt;
+    flappyBirdY += flappyBirdVY * dt;
+
+    if (flappyBirdY - FLAPPY_BIRD_R < 0) {
+      flappyBirdY = FLAPPY_BIRD_R;
+      flappyBirdVY = 0;
+    }
+
+    for (const pipe of flappyPipes) {
+      pipe.x -= FLAPPY_SPEED * dt;
+    }
+    flappyPipes = flappyPipes.filter((pipe) => pipe.x + FLAPPY_PIPE_W > -10);
+
+    const lastPipe = flappyPipes[flappyPipes.length - 1];
+    if (!lastPipe || lastPipe.x < width - 200) {
+      flappySpawnPipe(width + 30);
+    }
+
+    for (const pipe of flappyPipes) {
+      if (!pipe.scored && pipe.x + FLAPPY_PIPE_W < FLAPPY_BIRD_X - FLAPPY_BIRD_R) {
+        pipe.scored = true;
+        flappyScore += 1;
+        flappyUpdateHud();
+      }
+      const withinX = FLAPPY_BIRD_X + FLAPPY_BIRD_R > pipe.x && FLAPPY_BIRD_X - FLAPPY_BIRD_R < pipe.x + FLAPPY_PIPE_W;
+      if (withinX && (flappyBirdY - FLAPPY_BIRD_R < pipe.gapY || flappyBirdY + FLAPPY_BIRD_R > pipe.gapY + FLAPPY_GAP)) {
+        flappyEnd();
+        return;
+      }
+    }
+
+    if (flappyBirdY + FLAPPY_BIRD_R > height - FLAPPY_GROUND) {
+      flappyBirdY = height - FLAPPY_GROUND - FLAPPY_BIRD_R;
+      flappyEnd();
+    }
+  }
+
+  function flappyDraw() {
+    if (!flappyCtx || !flappyCanvas) {
+      return;
+    }
+    const ctx = flappyCtx;
+    const width = flappyCanvas.width;
+    const height = flappyCanvas.height;
+    ctx.clearRect(0, 0, width, height);
+
+    const sky = ctx.createLinearGradient(0, 0, 0, height);
+    sky.addColorStop(0, '#0b2444');
+    sky.addColorStop(0.65, '#07182f');
+    sky.addColorStop(1, '#04101f');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.fillStyle = 'rgba(238, 248, 255, 0.14)';
+    ctx.beginPath();
+    ctx.arc(width - 58, 62, 22, 0, Math.PI * 2);
+    ctx.fill();
+
+    for (const pipe of flappyPipes) {
+      const topH = pipe.gapY;
+      const bottomY = pipe.gapY + FLAPPY_GAP;
+      const pipeGradient = ctx.createLinearGradient(pipe.x, 0, pipe.x + FLAPPY_PIPE_W, 0);
+      pipeGradient.addColorStop(0, 'rgba(58, 150, 205, 0.55)');
+      pipeGradient.addColorStop(0.5, 'rgba(94, 220, 255, 0.75)');
+      pipeGradient.addColorStop(1, 'rgba(58, 150, 205, 0.55)');
+      ctx.fillStyle = pipeGradient;
+      ctx.strokeStyle = 'rgba(150, 235, 255, 0.55)';
+      ctx.lineWidth = 1.5;
+      drawRoundRect(ctx, pipe.x, 0, FLAPPY_PIPE_W, topH, 7);
+      ctx.fill();
+      ctx.stroke();
+      drawRoundRect(ctx, pipe.x, bottomY, FLAPPY_PIPE_W, height - bottomY - FLAPPY_GROUND, 7);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = '#0a1a30';
+    ctx.fillRect(0, height - FLAPPY_GROUND, width, FLAPPY_GROUND);
+    ctx.fillStyle = 'rgba(94, 220, 255, 0.28)';
+    ctx.fillRect(0, height - FLAPPY_GROUND, width, 2);
+
+    const wingLift = flappyWing > 0 ? -3 : 2;
+    ctx.save();
+    ctx.translate(FLAPPY_BIRD_X, flappyBirdY);
+    ctx.fillStyle = '#ffd45e';
+    ctx.shadowColor = 'rgba(255, 212, 94, 0.8)';
+    ctx.shadowBlur = 14;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, FLAPPY_BIRD_R + 2, FLAPPY_BIRD_R, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#ffb454';
+    ctx.beginPath();
+    ctx.ellipse(-4, wingLift, 6, 4, -0.35, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#0a1a30';
+    ctx.beginPath();
+    ctx.arc(4, -3, 1.8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ff8a3d';
+    ctx.beginPath();
+    ctx.moveTo(FLAPPY_BIRD_R, 0);
+    ctx.lineTo(FLAPPY_BIRD_R + 7, 2.5);
+    ctx.lineTo(FLAPPY_BIRD_R, 5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = 'rgba(234, 246, 255, 0.9)';
+    ctx.font = '600 28px "Golos Text", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText(String(flappyScore), width / 2, 16);
+
+    if (flappyPaused || flappyOver) {
+      ctx.fillStyle = 'rgba(2, 8, 18, 0.6)';
+      ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = '#eaf6ff';
+      ctx.font = '600 20px "Golos Text", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(flappyOver ? 'Игра окончена' : 'Пауза', width / 2, height / 2);
+    }
+  }
+
+  function flappyLoop(now) {
+    if (!flappyDialog?.open) {
+      flappyRaf = 0;
+      return;
+    }
+    const dt = clamp((now - flappyLast) / 16.6667, 0.2, 2.2);
+    flappyLast = now;
+    flappyUpdate(dt);
+    flappyDraw();
+    flappyRaf = requestAnimationFrame(flappyLoop);
+  }
+
+  function openFlappy() {
+    if (!flappyDialog) {
+      return;
+    }
+    openGame(flappyDialog);
+    flappyReset();
+    flappyLast = performance.now();
+    if (!flappyRaf) {
+      flappyRaf = requestAnimationFrame(flappyLoop);
+    }
+    window.setTimeout(() => flappyCanvas?.focus(), 80);
+  }
+
+  function closeFlappy() {
+    flappyRunning = false;
+    if (flappyRaf) {
+      cancelAnimationFrame(flappyRaf);
+      flappyRaf = 0;
+    }
+    closeGame(flappyDialog);
+  }
+
+  flappyRestartBtn?.addEventListener('click', flappyRestart);
+  flappyPauseBtn?.addEventListener('click', flappyTogglePause);
+  $('[data-flappy-close]', flappyDialog)?.addEventListener('click', closeFlappy);
+  $('[data-flappy-flap]', flappyDialog)?.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    flappyFlap();
+  });
+  onDialogClose(flappyDialog, () => {
+    flappyRunning = false;
+    if (flappyRaf) {
+      cancelAnimationFrame(flappyRaf);
+      flappyRaf = 0;
+    }
+  });
+
+  flappyCanvas?.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    flappyFlap();
+  });
+
+  flappyDialog?.addEventListener('keydown', (event) => {
+    const key = event.key.toLowerCase();
+    if (event.key === ' ' || key === 'arrowup' || key === 'w') {
+      event.preventDefault();
+      flappyFlap();
+    } else if (key === 'p') {
+      event.preventDefault();
+      flappyTogglePause();
+    } else if (event.key === 'Enter' && flappyOver) {
+      event.preventDefault();
+      flappyRestart();
+    }
+  });
+
+  /* ------------------------------------------------------------------ */
   /* Регистрация игр                                                     */
   /* ------------------------------------------------------------------ */
 
@@ -1362,6 +2167,8 @@
     tetris: openTetris,
     '2048': open2048,
     breakout: openBreakout,
+    pong: openPong,
+    flappy: openFlappy,
   };
 
   window.MinoxGames = {

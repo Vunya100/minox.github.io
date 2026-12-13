@@ -2,44 +2,62 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Minox - ванильный Minecraft сервер 26.3</title>
   <meta name="description" content="Minox - ванильное выживание с приватами ProtectionStones, домами, /rtp, /tpa и ивентами. Полёт в Энде ограничен 1000 блоками. IP: minox.mineserver.xyz. Версия 26.3.">
-  <meta name="theme-color" content="#071226">
+  <meta name="theme-color" content="#060b16">
   <meta property="og:title" content="Minox - ванильный Minecraft сервер 26.3">
-  <meta property="og:description" content="Ванильное выживание с характером. Приваты, дома, удобные команды и ивенты. Полёт в Энде ограничен 1000 блоками. IP: minox.mineserver.xyz.">
+  <meta property="og:description" content="Ванильное выживание с приватами ProtectionStones, домами и ивентами. IP: minox.mineserver.xyz. Версия 26.3.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=1.16">
+  <link rel="preload" href="assets/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css?v=3.9">
+  <link rel="stylesheet" href="assets/shop.css?v=3.9">
   <script>document.documentElement.classList.add('js');</script>
+  <script>
+    try {
+      if (localStorage.getItem('minox:motion') === 'off') {
+        document.documentElement.classList.add('no-motion');
+      }
+    } catch (error) {}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#home">Перейти к содержимому</a>
 
-  <div class="bg" aria-hidden="true">
-    <span class="bg-grid"></span>
-    <span class="bg-glow bg-glow-1"></span>
-    <span class="bg-glow bg-glow-2"></span>
-    <span class="bg-glow bg-glow-3"></span>
-  </div>
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="minox-wordmark" fill="currentColor">
+        <path d="M0 0h1v1H0zM4 0h1v1H4zM0 1h2v1H0zM3 1h2v1H3zM0 2h1v1H0zM2 2h1v1H2zM4 2h1v1H4zM0 3h1v1H0zM2 3h1v1H2zM4 3h1v1H4zM0 4h1v1H0zM4 4h1v1H4zM0 5h1v1H0zM4 5h1v1H4zM0 6h1v1H0zM4 6h1v1H4z"/>
+        <path d="M6 0h5v1H6zM8 1h1v1H8zM8 2h1v1H8zM8 3h1v1H8zM8 4h1v1H8zM8 5h1v1H8zM6 6h5v1H6z"/>
+        <path d="M12 0h1v1H12zM16 0h1v1H16zM12 1h2v1H12zM16 1h1v1H16zM12 2h1v1H12zM14 2h1v1H14zM16 2h1v1H16zM12 3h1v1H12zM15 3h2v1H15zM12 4h1v1H12zM16 4h1v1H16zM12 5h1v1H12zM16 5h1v1H16zM12 6h1v1H12zM16 6h1v1H16z"/>
+        <path d="M19 0h3v1H19zM18 1h1v1H18zM22 1h1v1H22zM18 2h1v1H18zM22 2h1v1H22zM18 3h1v1H18zM22 3h1v1H22zM18 4h1v1H18zM22 4h1v1H22zM18 5h1v1H18zM22 5h1v1H22zM19 6h3v1H19z"/>
+        <path d="M24 0h1v1H24zM28 0h1v1H28zM24 1h1v1H24zM28 1h1v1H28zM25 2h1v1H25zM27 2h1v1H27zM26 3h1v1H26zM25 4h1v1H25zM27 4h1v1H27zM24 5h1v1H24zM28 5h1v1H28zM24 6h1v1H24zM28 6h1v1H28z"/>
+      </g>
+    </defs>
+  </svg>
 
   <header class="topbar" id="topbar">
     <div class="container topbar-inner">
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="sidebar">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
       <a class="brand" href="#home" aria-label="Minox - на главную">
-        <span class="brand-name">MIN<span>OX</span></span>
+        <svg class="brand-mark" viewBox="0 0 29 7" shape-rendering="crispEdges" aria-hidden="true"><use href="#minox-wordmark"/></svg>
       </a>
 
       <nav class="topnav" aria-label="Быстрая навигация">
         <a href="#join">Как начать</a>
         <a href="#rules">Правила</a>
+        <a href="shop.html">Магазин</a>
         <a href="#donate">Донат</a>
       </nav>
+
+      <button class="icon-button settings-toggle" id="settingsToggle" type="button" aria-label="Настройки сайта" aria-haspopup="dialog" aria-controls="settingsModal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
     </div>
   </header>
 
@@ -48,31 +66,31 @@
   <aside class="sidebar" id="sidebar" aria-label="Навигация по сайту" aria-hidden="true" inert>
     <div class="sidebar-head">
       <a class="brand" href="#home" aria-label="Minox - на главную">
-        <span class="brand-name">MIN<span>OX</span></span>
+        <svg class="brand-mark" viewBox="0 0 29 7" shape-rendering="crispEdges" aria-hidden="true"><use href="#minox-wordmark"/></svg>
       </a>
       <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Закрыть меню">
-        <span></span>
-        <span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
 
-    <div class="sidebar-label">Навигация</div>
+    <div class="sidebar-label">Разделы</div>
     <nav class="side-nav" aria-label="Основные разделы">
-      <a class="side-link is-active" href="#home"><span class="side-idx">01</span>Главная</a>
-      <a class="side-link" href="#join"><span class="side-idx">02</span>Как начать</a>
-      <a class="side-link" href="#rules"><span class="side-idx">03</span>Правила</a>
+      <a class="side-link is-active" href="#home">Главная</a>
+      <a class="side-link" href="#join">Как начать</a>
+      <a class="side-link" href="#rules">Правила</a>
       <div class="side-sub">
         <a href="#rules-op">1.0 Общие правила</a>
         <a href="#rules-check">2.0 Проверки</a>
         <a href="#rules-chat">3.0 Чат</a>
       </div>
-      <a class="side-link" href="#donate"><span class="side-idx">04</span>Донат</a>
+      <a class="side-link" href="#donate">Донат</a>
       <div class="side-sub">
         <a href="#donate">Статусы и команды</a>
         <a href="#points">Ивенты и баллы</a>
       </div>
+      <a class="side-link" href="shop.html">Магазин за микоины</a>
       <button class="side-link side-link-btn" type="button" data-policy-open="top">
-        <span class="side-idx">05</span>Документы
+        Документы
       </button>
     </nav>
 
@@ -80,12 +98,12 @@
       <span class="sidebar-foot-label">IP сервера</span>
       <button class="sidebar-ip" type="button" data-copy="minox.mineserver.xyz" aria-label="Скопировать IP minox.mineserver.xyz">
         <span>minox.mineserver.xyz</span>
-        <span class="copy-mark" aria-hidden="true">+</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
       </button>
       <div class="sidebar-meta">
         <span>Версия 26.3</span>
         <span class="sidebar-dot"></span>
-        <span>Ванильное выживание</span>
+        <span>Приваты ProtectionStones</span>
       </div>
     </div>
   </aside>
@@ -94,54 +112,51 @@
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="kicker reveal">
-            <span class="kicker-dot"></span>
-            Ванильное выживание с характером
-          </div>
-          <h1 class="hero-title reveal">MINOX</h1>
-          <div class="hero-meta reveal">
-            <span class="pill pill-accent">Версия 26.3</span>
-            <span class="pill">Без гриферства</span>
-          </div>
-          <p class="hero-lead reveal">
-            Чистое выживание, дружное сообщество и механики, которые делают каждую сессию интереснее.
-            Стройте, исследуйте и возвращайтесь домой командой <code>/home</code>.
+          <div class="hero-wordmark" aria-hidden="true">MINOX</div>
+          <p class="hero-kicker">Ванильное выживание · версия 26.3</p>
+          <h1 class="hero-title">Ванильное выживание <span class="text-grad">с защитой построек</span></h1>
+          <p class="hero-lead">
+            Приваты ProtectionStones, свои дома и <code>/rtp</code> по миру. Дальше — обычный Minecraft:
+            стройте, исследуйте и возвращайтесь домой командой <code>/home</code>.
           </p>
 
-          <div class="ip-box reveal">
+          <div class="ip-box">
             <div class="ip-info">
               <span class="ip-label">IP сервера</span>
               <strong class="ip-value">minox.mineserver.xyz</strong>
             </div>
             <button class="btn btn-copy" type="button" data-copy="minox.mineserver.xyz">
-              <span data-copy-label>Копировать</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span data-copy-label>Скопировать</span>
             </button>
           </div>
 
-          <div class="hero-actions reveal">
+          <div class="hero-actions">
             <a class="btn btn-primary" href="#join">Как начать играть</a>
             <a class="btn btn-ghost" href="#rules">Правила сервера</a>
           </div>
-
-          <ul class="hero-features reveal">
-            <li>Головы игроков</li>
-            <li>Элитры в Энде отключены</li>
-            <li>/home /rtp /tpa</li>
-          </ul>
         </div>
 
-        <div class="hero-visual reveal">
+        <div class="hero-visual">
           <div class="server-card" id="serverCard" data-status="checking">
+            <div class="server-snow" aria-hidden="true"></div>
             <div class="server-card-head">
               <div class="server-identity">
-                <span class="server-mark" aria-hidden="true">M</span>
+                <svg class="server-mark" viewBox="0 0 40 40" aria-hidden="true">
+                  <polygon points="20,3 36,11 20,19 4,11" fill="#7bdcff"/>
+                  <polygon points="4,11 20,19 20,37 4,29" fill="#20458a"/>
+                  <polygon points="36,11 36,29 20,37 20,19" fill="#2f7bff"/>
+                  <polygon points="14,10 18,12 14,14 10,12" fill="#c9f2ff"/>
+                  <polygon points="8,17 12,19 12,23 8,21" fill="#1b3b78"/>
+                  <polygon points="28,17 32,19 32,23 28,21" fill="#4f93ff"/>
+                </svg>
                 <div class="server-name">
                   <strong>Minox</strong>
                   <span>Ванильное выживание</span>
                 </div>
               </div>
               <button class="refresh-btn" id="refreshStatus" type="button" aria-label="Обновить статус сервера">
-                <span aria-hidden="true">&#8635;</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
               </button>
             </div>
 
@@ -163,10 +178,10 @@
 
             <div class="players">
               <div class="players-head">
-                <span class="players-title">Игроки онлайн</span>
+                <span class="players-title">Сейчас на сервере</span>
                 <span class="players-count" id="playersCount">-</span>
               </div>
-              <ul class="player-list" id="playerList" aria-live="polite">
+              <ul class="player-list" id="playerList" aria-live="polite" tabindex="0">
                 <li class="player-empty">Загружаем список...</li>
               </ul>
             </div>
@@ -185,24 +200,20 @@
             <div class="motd" id="serverMotd">Подключитесь к серверу, чтобы начать выживание.</div>
 
             <div class="card-foot">
-              <span>Статус обновляется автоматически</span>
-              <a href="#join">Инструкция <span aria-hidden="true">&rarr;</span></a>
+              <span>Обновляется каждую минуту</span>
+              <a href="#join">Как подключиться <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
             </div>
           </div>
         </div>
       </div>
-
-      <a class="scroll-hint" href="#join">
-        <span>Листайте вниз</span>
-      </a>
     </section>
 
     <section class="section" id="join">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Подключение</span>
-          <h2>Начать играть просто</h2>
-          <p>Понадобится Minecraft версии 26.3 и несколько секунд, чтобы добавить сервер в список.</p>
+          <p class="eyebrow">Подключение</p>
+          <h2>Начать играть</h2>
+          <p>Нужен Minecraft 26.3 и адрес сервера. Дальше — три шага.</p>
         </div>
 
         <div class="join-panel reveal">
@@ -211,37 +222,37 @@
               <span class="step-num">01</span>
               <div>
                 <h3>Запустите Minecraft 26.3</h3>
-                <p>Откройте игру и перейдите в раздел многопользовательской игры.</p>
+                <p>Откройте игру и перейдите в раздел «Сетевая игра».</p>
               </div>
             </div>
             <div class="step">
               <span class="step-num">02</span>
               <div>
                 <h3>Добавьте сервер</h3>
-                <p>Укажите адрес <code>minox.mineserver.xyz</code> и любое удобное название.</p>
+                <p>Укажите адрес <code>minox.mineserver.xyz</code> и любое название.</p>
               </div>
             </div>
             <div class="step">
               <span class="step-num">03</span>
               <div>
-                <h3>Подключитесь и играйте</h3>
-                <p>Войдите на сервер, прочитайте правила и начинайте своё выживание.</p>
+                <h3>Подключитесь</h3>
+                <p>Прочитайте правила и начинайте выживание.</p>
               </div>
             </div>
           </div>
 
           <aside class="join-card" aria-label="Быстрое подключение к серверу">
-            <span class="join-badge">Быстрое подключение</span>
             <span class="join-label">IP сервера</span>
             <strong class="join-ip">minox.mineserver.xyz</strong>
             <button class="btn btn-primary btn-wide" type="button" data-copy="minox.mineserver.xyz">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
               <span data-copy-label>Скопировать IP</span>
             </button>
             <div class="join-meta">
               <span>Версия</span>
               <strong>26.3</strong>
             </div>
-            <p class="join-note">Перед первым входом ознакомьтесь с правилами. Это поможет избежать блокировок и сохранить хорошую атмосферу.</p>
+            <p class="join-note">Перед первым входом прочитайте правила: так проще избежать блокировок.</p>
           </aside>
         </div>
       </div>
@@ -250,13 +261,14 @@
     <section class="section" id="rules" data-level="1">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Правила</span>
-          <h2>Правила сервера Minox</h2>
-          <p>Правила действуют для всех игроков без исключений. Разделы: 1.0 общие правила, 2.0 проверки, 3.0 чат. Нумерация совпадает с пунктами в игровых наказаниях и шаблонах плагинов.</p>
+          <p class="eyebrow">Правила</p>
+          <h2>Правила сервера</h2>
+          <p>Правила действуют для всех игроков без исключений. Разделы 1.0–3.0 совпадают с пунктами в наказаниях и шаблонах плагинов.</p>
         </div>
 
         <div class="rules-note reveal">
-          <strong>Важно.</strong> Незнание правил не освобождает от ответственности. Наказания назначаются строго по пунктам, могут корректироваться с учётом обстоятельств, итоговое решение принимает администрация.
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+          <span><strong>Незнание правил не освобождает от ответственности.</strong> Наказания назначаются по пунктам; итоговое решение принимает администрация.</span>
         </div>
 
         <div class="rules-shell">
@@ -270,19 +282,22 @@
               </div>
               <span class="level-word">нарушение</span>
             </div>
+            <span class="rules-hint" id="rulesHint">Применяется ко всем таблицам</span>
+            <button class="btn btn-ghost btn-small needs-js" id="toggleAllRules" type="button">Свернуть все</button>
+          </div>
+          <div class="rules-search">
             <label class="sr-only" for="rulesSearch">Поиск по правилам</label>
-            <div class="rules-search">
-              <span class="rules-search-icon" aria-hidden="true"></span>
-              <input id="rulesSearch" type="search" placeholder="Поиск по правилам" autocomplete="off" spellcheck="false" aria-describedby="rulesSearchCount">
-              <button class="rules-search-clear" id="rulesSearchClear" type="button" aria-label="Очистить поиск" hidden>&times;</button>
+            <div class="rules-search-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="rulesSearch" type="search" placeholder="Поиск по правилам" autocomplete="off" spellcheck="false">
+              <button class="rules-search-clear" id="rulesSearchClear" type="button" aria-label="Очистить поиск" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
             </div>
             <span class="rules-search-count" id="rulesSearchCount" aria-live="polite"></span>
-            <span class="rules-hint">Наказание меняется во всех таблицах. Клавиша / - быстрый поиск.</span>
-            <button class="btn btn-ghost btn-small needs-js" id="toggleAllRules" type="button">Свернуть все</button>
           </div>
           <div id="rulesLive" class="sr-only" aria-live="polite"></div>
 
-          <div class="rules-list" id="rulesList">
           <article class="rule-section" id="rules-op">
             <h3 class="rule-title">
               <button class="rule-toggle" type="button" aria-expanded="true" aria-controls="rules-op-panel">
@@ -675,11 +690,14 @@
               </div>
             </div>
           </article>
-          </div>
+
+          <p class="rules-empty" id="rulesEmpty" hidden>
+            <span><strong>Ничего не найдено</strong>Попробуйте другой запрос или очистите поиск.</span>
+          </p>
         </div>
 
         <div class="rules-footnote reveal">
-          <span class="footnote-mark">i</span>
+          <span class="footnote-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span>
           Наказания указаны для первого, второго и третьего нарушения. Сроки могут быть изменены администрацией с учётом обстоятельств.
         </div>
       </div>
@@ -687,40 +705,28 @@
 
     <section class="section" id="donate">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Донат</span>
-          <h2>Донат и баллы</h2>
-          <p>Статусы, команды, ивенты, баллы и пороги повышения. Документы открываются в отдельном окне.</p>
+        <div class="section-head section-head-row reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">Донат</p>
+            <h2>Донат и баллы</h2>
+            <p>Статусы выдаются за баллы на ивентах. Платежей на сайте нет.</p>
+          </div>
+          <button class="tabs-docs" type="button" data-policy-open="top" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+            Документы
+          </button>
         </div>
 
-        <div class="tabs reveal">
-          <div class="tabs-bar">
-            <div class="tablist" role="tablist" aria-label="Разделы информации">
-              <button class="tab-btn is-active" id="tab-donate" type="button" role="tab" aria-selected="true" aria-controls="donate-panel" tabindex="0" data-tab="donate">
-                <span class="tab-icon" aria-hidden="true">+</span>
-                <span>Донат</span>
-              </button>
-            </div>
-            <button class="tabs-docs" type="button" data-policy-open="top" aria-haspopup="dialog">
-              <span class="tabs-docs-mark" aria-hidden="true">i</span>
-              Документы
-            </button>
+        <div class="tab-panel" id="donate-panel" data-panel="donate">
+          <div class="panel-head">
+            <h3>Статусы и команды</h3>
+            <p>Повышение — за баллы с ивентов. Админ и Владелец — служебные статусы, они не продаются.</p>
           </div>
-
-          <div class="tab-panel" id="donate-panel" role="tabpanel" aria-labelledby="tab-donate" tabindex="0" data-panel="donate">
-            <div class="panel-head">
-              <span class="eyebrow">Статусы</span>
-              <h3>Статусы и новые команды</h3>
-              <p>Повышение статуса происходит за баллы, полученные на ивентах. На сайте нет продаж и платежей.</p>
+          <div class="table-card reveal">
+            <div class="table-card-head">
+              <h3>Ранги сервера</h3>
+              <span class="table-meta">Без платежей</span>
             </div>
-            <div class="table-card reveal">
-              <div class="table-card-head">
-                <div>
-                  <span class="table-kicker">Возможности</span>
-                  <h3>Ранги сервера</h3>
-                </div>
-                <span class="pill">Без платежей</span>
-              </div>
               <div class="table-scroll">
                 <table class="data-table rank-table">
                   <caption class="sr-only">Донат-статусы и доступные команды на сервере Minox</caption>
@@ -795,17 +801,13 @@
 
             <div id="points">
               <div class="panel-head panel-head-gap">
-                <span class="eyebrow">Ивенты и баллы</span>
-                <h3>Ивенты, баллы и повышение</h3>
-                <p>Баллы начисляются за участие в ивентах. Микоин - ивентовая игровая валюта сервера.</p>
+                <h3>Ивенты и баллы</h3>
+                <p>Баллы начисляются за участие в ивентах. Микоин — ивентовая валюта сервера.</p>
               </div>
               <div class="points-grid">
                 <div class="table-card reveal">
                   <div class="table-card-head">
-                    <div>
-                      <span class="table-kicker">Начисления</span>
-                      <h3>Баллы за активности</h3>
-                    </div>
+                    <h3>Баллы за активности</h3>
                   </div>
                   <div class="table-scroll">
                     <table class="data-table points-table">
@@ -854,7 +856,6 @@
                 </div>
 
                 <aside class="thresholds-card reveal" aria-label="Пороги повышения статуса">
-                  <span class="eyebrow">Повышение</span>
                   <h3>Путь статуса</h3>
                   <div class="threshold-list">
                     <div class="threshold">
@@ -887,11 +888,23 @@
               </div>
 
               <div class="points-note reveal">
-                <span class="footnote-mark">i</span>
+                <span class="footnote-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span>
                 За каждый ивент выдаётся блок привата ProtectionStones с радиусом 64 блока (129x129). Исключение: раздачи и неофициальные ивенты.
               </div>
+
+              <a class="shop-cta reveal" href="shop.html">
+                <span class="shop-cta-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" fill="rgba(94,220,255,0.12)" stroke="rgba(94,220,255,0.55)" stroke-width="1.5"/><path d="M11.5 20.5v-9L16 16l4.5-4.5v9" stroke="#8ae6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="shop-cta-copy">
+                  <strong>Магазин за микоины</strong>
+                  <span>Приваты от 8 до 128 радиуса: цены, апгрейд с зачётом и калькулятор бюджета.</span>
+                </span>
+                <span class="shop-cta-action">Открыть магазин
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </a>
             </div>
-          </div>
         </div>
       </div>
     </section>
@@ -903,12 +916,12 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="#home" aria-label="Minox - на главную">
-            <span class="brand-name">MIN<span>OX</span></span>
+            <svg class="brand-mark" viewBox="0 0 29 7" shape-rendering="crispEdges" aria-hidden="true"><use href="#minox-wordmark"/></svg>
           </a>
-          <p>Ванильное выживание с характером. Стройте, исследуйте и играйте вместе с сообществом Minox.</p>
+          <p>Ванильное выживание с приватами ProtectionStones, домами и ивентами. Версия 26.3, IP minox.mineserver.xyz.</p>
           <button class="footer-ip" type="button" data-copy="minox.mineserver.xyz">
             <span>minox.mineserver.xyz</span>
-            <span class="copy-mark" aria-hidden="true">+</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
           </button>
         </div>
 
@@ -918,7 +931,7 @@
             <li><a href="#join">Как начать</a></li>
             <li><a href="#rules">Правила</a></li>
             <li><a href="#donate">Донат</a></li>
-            <li><button class="footer-link-btn" type="button" data-eggs-open>Мини-игры</button></li>
+            <li><a href="shop.html">Магазин за микоины</a></li>
             <li><button class="footer-link-btn" type="button" data-faq-open>Q/A</button></li>
           </ul>
         </div>
@@ -961,9 +974,8 @@
   <nav class="mobile-dock" aria-label="Мобильная навигация">
     <a class="mobile-dock-link" href="#home"><span aria-hidden="true">01</span>Главная</a>
     <a class="mobile-dock-link" href="#rules"><span aria-hidden="true">02</span>Правила</a>
-    <a class="mobile-dock-link" href="#donate"><span aria-hidden="true">03</span>Донат</a>
-    <button class="mobile-dock-link" type="button" data-eggs-open><span aria-hidden="true">04</span>Игры</button>
-    <button class="mobile-dock-link" type="button" data-faq-open><span aria-hidden="true">05</span>Q/A</button>
+    <a class="mobile-dock-link" href="shop.html"><span aria-hidden="true">03</span>Магазин</a>
+    <a class="mobile-dock-link" href="#donate"><span aria-hidden="true">04</span>Донат</a>
   </nav>
 
   <dialog class="policy-modal faq-modal" id="faqModal" aria-labelledby="faqTitle">
@@ -974,7 +986,7 @@
           <h2 id="faqTitle">Q/A</h2>
         </div>
         <button class="modal-close" type="button" data-faq-close aria-label="Закрыть Q/A">
-          <span aria-hidden="true">&times;</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
       <div class="policy-modal-body" tabindex="0" aria-label="Частые вопросы">
@@ -1021,7 +1033,7 @@
                   <span class="faq-chevron" aria-hidden="true"></span>
                 </summary>
                 <div class="faq-answer">
-                  <p>Микоин - ивентовая игровая валюта сервера. Она используется в рамках ивентов и активности сообщества.</p>
+                  <p>Микоин - ивентовая игровая валюта сервера. Она используется в рамках ивентов и активности сообщества. Потратить микоины можно в <a href="shop.html">магазине приватов</a>.</p>
                 </div>
               </details>
               <details class="faq-item">
@@ -1163,7 +1175,7 @@
           <h2 id="policiesTitle">Политики и соглашение</h2>
         </div>
         <button class="modal-close" type="button" data-policy-close aria-label="Закрыть документы">
-          <span aria-hidden="true">&times;</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
       <div class="policy-modal-body" tabindex="0" aria-label="Тексты документов">
@@ -1250,7 +1262,7 @@
           <h2 id="snakeTitle">Змейка</h2>
         </div>
         <button class="modal-close" type="button" data-snake-close aria-label="Закрыть игру">
-          <span aria-hidden="true">&times;</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
       <div class="game-body">
@@ -1283,7 +1295,7 @@
           <h2 id="pacmanTitle">Пакман</h2>
         </div>
         <button class="modal-close" type="button" data-pacman-close aria-label="Закрыть игру">
-          <span aria-hidden="true">&times;</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
       <div class="game-body">
@@ -1317,7 +1329,7 @@
           <h2 id="tetrisTitle">Тетрис</h2>
         </div>
         <button class="modal-close" type="button" data-tetris-close aria-label="Закрыть игру">
-          <span aria-hidden="true">&times;</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
       <div class="game-body">
@@ -1353,7 +1365,7 @@
           <h2 id="game2048Title">2048</h2>
         </div>
         <button class="modal-close" type="button" data-2048-close aria-label="Закрыть игру">
-          <span aria-hidden="true">&times;</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
       <div class="game-body">
@@ -1387,7 +1399,7 @@
           <h2 id="breakoutTitle">Арканоид</h2>
         </div>
         <button class="modal-close" type="button" data-breakout-close aria-label="Закрыть игру">
-          <span aria-hidden="true">&times;</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
       <div class="game-body">
@@ -1406,6 +1418,67 @@
     </div>
   </dialog>
 
+  <dialog class="game-modal pong-modal" id="pongModal" aria-labelledby="pongTitle">
+    <div class="policy-modal-inner">
+      <div class="policy-modal-head">
+        <div>
+          <span class="eyebrow">Пасхалка</span>
+          <h2 id="pongTitle">Пинг-понг</h2>
+        </div>
+        <button class="modal-close" type="button" data-pong-close aria-label="Закрыть игру">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="game-body">
+        <div class="game-hud">
+          <span>Вы: <strong id="pongScore">0</strong></span>
+          <span>Соперник: <strong id="pongRival">0</strong></span>
+          <span id="pongState">W/S, стрелки или кнопки - старт</span>
+        </div>
+        <canvas id="pongCanvas" class="pong-canvas" width="440" height="300" tabindex="0" aria-label="Игровое поле пинг-понга"></canvas>
+        <div class="game-touch game-touch-pair" role="group" aria-label="Сенсорное управление пинг-понгом">
+          <button class="touch-btn" type="button" data-pong-dir="up" aria-label="Вверх">↑</button>
+          <button class="touch-btn" type="button" data-pong-dir="down" aria-label="Вниз">↓</button>
+        </div>
+        <div class="game-actions">
+          <button class="btn btn-primary btn-small" id="pongRestart" type="button">Заново</button>
+          <button class="btn btn-ghost btn-small" id="pongPause" type="button">Пауза</button>
+        </div>
+        <p class="game-hint">W/S или стрелки вверх/вниз двигают ракетку, мышь и палец тоже работают. Пробел - подача и пауза. Играйте до 7 очков.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="game-modal flappy-modal" id="flappyModal" aria-labelledby="flappyTitle">
+    <div class="policy-modal-inner">
+      <div class="policy-modal-head">
+        <div>
+          <span class="eyebrow">Пасхалка</span>
+          <h2 id="flappyTitle">Флаппи</h2>
+        </div>
+        <button class="modal-close" type="button" data-flappy-close aria-label="Закрыть игру">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="game-body">
+        <div class="game-hud">
+          <span>Счёт: <strong id="flappyScore">0</strong></span>
+          <span>Рекорд: <strong id="flappyBest">0</strong></span>
+          <span id="flappyState">Пробел или тап - старт</span>
+        </div>
+        <canvas id="flappyCanvas" class="flappy-canvas" width="320" height="420" tabindex="0" aria-label="Игровое поле флаппи"></canvas>
+        <div class="game-touch game-touch-flap" role="group" aria-label="Сенсорное управление флаппи">
+          <button class="touch-btn" type="button" data-flappy-flap aria-label="Взмах">Взмах</button>
+        </div>
+        <div class="game-actions">
+          <button class="btn btn-primary btn-small" id="flappyRestart" type="button">Заново</button>
+          <button class="btn btn-ghost btn-small" id="flappyPause" type="button">Пауза</button>
+        </div>
+        <p class="game-hint">Пробел, стрелка вверх, клик или тап - взмах. Пролетайте между трубами и набирайте очки.</p>
+      </div>
+    </div>
+  </dialog>
+
   <dialog class="game-modal eggs-modal" id="eggsModal" aria-labelledby="eggsTitle">
     <div class="policy-modal-inner">
       <div class="policy-modal-head">
@@ -1414,7 +1487,7 @@
           <h2 id="eggsTitle">Меню пасхалок</h2>
         </div>
         <button class="modal-close" type="button" data-eggs-close aria-label="Закрыть меню пасхалок">
-          <span aria-hidden="true">&times;</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
       <div class="game-body">
@@ -1457,6 +1530,20 @@
           </li>
           <li class="egg-item">
             <div>
+              <strong>Пинг-понг</strong>
+              <span>Слово <code>pong</code> - ракетка, мяч и соперник.</span>
+            </div>
+            <button class="btn btn-primary btn-small" type="button" data-egg="pong">Играть</button>
+          </li>
+          <li class="egg-item">
+            <div>
+              <strong>Флаппи</strong>
+              <span>Слово <code>flappy</code> - взмахи и трубы.</span>
+            </div>
+            <button class="btn btn-primary btn-small" type="button" data-egg="flappy">Играть</button>
+          </li>
+          <li class="egg-item">
+            <div>
               <strong>Журнал изменений</strong>
               <span>Слово <code>log</code> - история версий сайта.</span>
             </div>
@@ -1476,7 +1563,7 @@
           <h2 id="changelogTitle">Журнал изменений</h2>
         </div>
         <button class="modal-close" type="button" data-changelog-close aria-label="Закрыть журнал изменений">
-          <span aria-hidden="true">&times;</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
       <div class="policy-modal-body changelog-body">
@@ -1503,7 +1590,7 @@
           </li>
           <li class="changelog-item">
             <span class="changelog-version">1.5</span>
-            <div><strong>Оформление</strong><p>Верхняя навигация без кубов, социальные ссылки и кредит vunya100 при поддержке Arnimaz21.</p></div>
+            <div><strong>Оформление</strong><p>Верхняя навигация без кубов, социальные ссылки и кредит vunya100.</p></div>
           </li>
           <li class="changelog-item">
             <span class="changelog-version">1.6</span>
@@ -1526,10 +1613,71 @@
             <div><strong>Тетрис, 2048 и Арканоид</strong><p>Слова tetris, 2048 и breakout запускают новые игры, они же добавлены в меню code. Змейка, Пакман, Тетрис и Арканоид получили плавную анимацию, окна - мягкое появление.</p></div>
           </li>
           <li class="changelog-item">
-            <span class="changelog-version">1.11</span>
-            <div><strong>Мобильная версия и удобные правила</strong><p>Добавлены сенсорные кнопки для игр, нижняя навигация на телефонах и поддержка экранов с вырезом. Появился поиск по правилам, обновлены кредит и версия сервера 26.3.</p></div>
+            <span class="changelog-version">2.0</span>
+            <div><strong>Оформление 2.0</strong><p>Синяя палитра с градиентами и мягким свечением, крупный логотип MINOX на главной, стеклянные панели, обновлённые таблицы правил и панель сервера.</p></div>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-version">2.1</span>
+            <div><strong>Зимнее оформление</strong><p>Снегопад поверх страницы, гирлянда в шапке и снежная шапка на панели сервера. Слово snow или снег включает метель.</p></div>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-version">2.2</span>
+            <div><strong>Настройки, поиск и шрифты</strong><p>Добавлены настройки сайта: снегопад, метель и анимации. Вернулись поиск по правилам и нижняя навигация на телефонах, подключены шрифты Golos Text и Unbounded. Правила выгружены в rules.txt для EssentialsX.</p></div>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-version">2.3</span>
+            <div><strong>Полировка и исправления</strong><p>Снег стал мягче и больше не мешает читать текст, добавлены свечение hero, аккуратные разделители секций и подсветка активных пунктов меню. Поиск по правилам получил пустое состояние, настройки синхронизируются с метелью, а режим без анимаций останавливает снег.</p></div>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-version">2.4</span>
+            <div><strong>Таблицы и новые игры</strong><p>Шапки таблиц больше не чёрные: добавлены мягкий синий градиент, тонкие разделители колонок и подсветка строки. Снежная шапка панели сервера стала плавной, между разделами правил появился воздух, а анимации стали живее. Новые пасхалки: <code>pong</code> и <code>flappy</code>.</p></div>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-version">2.5</span>
+            <div><strong>Магазин за микоины</strong><p>Появилась отдельная страница магазина: восемь приватов ProtectionStones с радиусами от 8 до 128, фиксированные цены в микоинах, калькулятор апгрейда с зачётом 70% и подбор товара под бюджет. Ссылки на магазин добавлены в шапку, меню, док и подвал, а экономика описана на самой странице.</p></div>
           </li>
         </ol>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="policy-modal settings-modal" id="settingsModal" aria-labelledby="settingsTitle">
+    <div class="policy-modal-inner">
+      <div class="policy-modal-head">
+        <div>
+          <span class="eyebrow">Настройки</span>
+          <h2 id="settingsTitle">Настройки сайта</h2>
+        </div>
+        <button class="modal-close" type="button" data-settings-close aria-label="Закрыть настройки">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="policy-modal-body">
+        <p class="settings-lead">Всё сохраняется в этом браузере и не отправляется на сервер.</p>
+        <ul class="settings-list">
+          <li>
+            <label class="settings-row">
+              <span><strong>Снегопад</strong><small>Падающий снег поверх страницы.</small></span>
+              <span class="switch"><input id="settingSnow" type="checkbox" checked><span class="switch-track" aria-hidden="true"></span></span>
+            </label>
+          </li>
+          <li>
+            <label class="settings-row">
+              <span><strong>Метель</strong><small>Сильный ветер и больше снега.</small></span>
+              <span class="switch"><input id="settingBlizzard" type="checkbox"><span class="switch-track" aria-hidden="true"></span></span>
+            </label>
+          </li>
+          <li>
+            <label class="settings-row">
+              <span><strong>Анимации</strong><small>Плавные переходы и появление блоков.</small></span>
+              <span class="switch"><input id="settingMotion" type="checkbox" checked><span class="switch-track" aria-hidden="true"></span></span>
+            </label>
+          </li>
+        </ul>
+        <div class="settings-actions">
+          <button class="btn btn-ghost btn-small" id="settingsReset" type="button">Сбросить</button>
+          <button class="btn btn-primary btn-small" type="button" data-settings-close>Готово</button>
+        </div>
       </div>
     </div>
   </dialog>
@@ -1539,7 +1687,8 @@
   </button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/games.js?v=1.16"></script>
-  <script src="assets/app.js?v=1.16"></script>
+  <script src="assets/games.js?v=3.9"></script>
+  <script src="assets/app.js?v=3.9"></script>
+  <script src="assets/winter.js?v=3.9"></script>
 </body>
 </html>
