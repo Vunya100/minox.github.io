@@ -504,16 +504,12 @@
   }
 
   function avatarSources(player) {
-    const key = player.uuid || player.name;
+    const key = player.name || player.uuid;
     if (!key) {
       return [];
     }
     const encoded = encodeURIComponent(key);
-    const sources = ['https://mc-heads.net/avatar/' + encoded + '/40'];
-    if (player.uuid) {
-      sources.push('https://crafatar.com/avatars/' + encoded + '?size=40&overlay');
-    }
-    return sources;
+    return ['https://skinsystem.ely.by/skins/' + encoded];
   }
 
   function playerWord(count) {
@@ -557,24 +553,27 @@
 
       const sources = avatarSources(player);
       if (sources.length) {
-        const image = document.createElement('img');
-        image.alt = '';
-        image.width = 26;
-        image.height = 26;
-        image.loading = 'lazy';
-        image.decoding = 'async';
-        image.referrerPolicy = 'no-referrer';
-        let index = 0;
-        image.src = sources[index];
-        image.addEventListener('error', () => {
-          index += 1;
-          if (index < sources.length) {
-            image.src = sources[index];
-          } else {
-            image.remove();
-          }
-        });
-        avatar.append(image);
+        const makeLayer = (layer) => {
+          const image = document.createElement('img');
+          image.alt = '';
+          image.width = 192;
+          image.height = 192;
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          image.referrerPolicy = 'no-referrer';
+          image.className = 'avatar-layer avatar-' + layer;
+          image.src = sources[0];
+          return image;
+        };
+        const face = makeLayer('face');
+        const hat = makeLayer('hat');
+        const dropLayers = () => {
+          face.remove();
+          hat.remove();
+        };
+        face.addEventListener('error', dropLayers);
+        hat.addEventListener('error', dropLayers);
+        avatar.append(face, hat);
       }
 
       const name = document.createElement('span');

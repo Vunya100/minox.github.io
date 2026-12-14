@@ -1201,11 +1201,21 @@ html:not(.js) .needs-js {
 
 .player-avatar img {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: 192px;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
   image-rendering: pixelated;
+}
+
+.player-avatar .avatar-face {
+  top: -24px;
+  left: -24px;
+}
+
+.player-avatar .avatar-hat {
+  top: -24px;
+  left: -120px;
 }
 
 .player-name {
@@ -1808,6 +1818,18 @@ html:not(.js) .needs-js {
   border-color: rgba(138, 125, 255, 0.45);
   background: linear-gradient(120deg, rgba(76, 201, 255, 0.18), rgba(138, 125, 255, 0.18));
   color: #d5e6ff;
+}
+
+.rank-legend {
+  border-color: rgba(94, 220, 255, 0.5);
+  background: linear-gradient(120deg, rgba(94, 220, 255, 0.22), rgba(138, 125, 255, 0.2));
+  color: #ddf7ff;
+}
+
+.rank-legendplus {
+  border-color: rgba(255, 212, 94, 0.48);
+  background: linear-gradient(120deg, rgba(255, 212, 94, 0.2), rgba(94, 220, 255, 0.16));
+  color: #ffeab4;
 }
 
 .rank-admin {

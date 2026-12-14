@@ -786,6 +786,15 @@
   box-shadow: 0 0 10px color-mix(in srgb, var(--ore, var(--accent)) 65%, transparent);
 }
 
+.shop-ore-dot.ore-coal { --ore: #9aa6b8; }
+.shop-ore-dot.ore-iron { --ore: #d8c3a5; }
+.shop-ore-dot.ore-gold { --ore: #ffd45e; }
+.shop-ore-dot.ore-redstone { --ore: #ff6b6b; }
+.shop-ore-dot.ore-lapis { --ore: #5b8cff; }
+.shop-ore-dot.ore-emerald { --ore: #3ddc97; }
+.shop-ore-dot.ore-diamond { --ore: #6fe6ff; }
+.shop-ore-dot.ore-netherite { --ore: #b18bc4; }
+
 .shop-table-price {
   color: var(--text);
   font-weight: 600;

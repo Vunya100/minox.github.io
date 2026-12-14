@@ -96,7 +96,7 @@ Workflow уже лежит в `.github/workflows/deploy.yml`.
 - IP и версия: `index.html` и константа `HOST` в `assets/app.js`.
 - Цвета и типографика: CSS-переменные в начале `assets/style.css`.
 - Мониторинг: `assets/app.js`, константы `API_PRIMARY` и `API_FALLBACK`.
-- Список игроков: функция `renderPlayers` в `assets/app.js`, аватары загружаются с `mc-heads.net` и `crafatar.com`.
+- Список игроков: функция `renderPlayers` в `assets/app.js`, головы игроков загружаются через `skinsystem.ely.by` и обрезаются до лица и слоя шляпы средствами CSS.
 - Пасхалки: обработчик клавиш в конце `assets/app.js`, игры в `assets/games.js`, разметка окон в `index.html`.
 - Тексты правил, наказаний, Q/A и документов: `index.html`.
 - Магазин: товары и цены в таблице `#priceTable` в `shop.html`, логика фильтра, калькуляторов и карточки товара в `assets/shop.js`.
