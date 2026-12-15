@@ -12,8 +12,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=4.0">
-  <link rel="stylesheet" href="assets/shop.css?v=4.0">
+  <link rel="stylesheet" href="assets/style.css?v=4.1">
+  <link rel="stylesheet" href="assets/shop.css?v=4.1">
   <script>document.documentElement.classList.add('js');</script>
   <script>
     try {
@@ -823,7 +823,7 @@
             <div id="points">
               <div class="panel-head panel-head-gap">
                 <h3>Ивенты и баллы</h3>
-                <p>Баллы начисляются за участие в ивентах. Микоин — ивентовая валюта сервера.</p>
+                <p>Баллы начисляются за участие в ивентах. Микоин — внутриигровая валюта сервера: её дают за ивенты и продажу ресурсов скупщику (/sell).</p>
               </div>
               <div class="points-grid">
                 <div class="table-card reveal">
@@ -885,7 +885,7 @@
                         <span class="threshold-arrow" aria-hidden="true">&rarr;</span>
                         <span class="threshold-next">Игрок+</span>
                       </div>
-                      <strong>20 <small>баллов</small></strong>
+                      <strong>200 <small>баллов</small></strong>
                     </div>
                     <div class="threshold">
                       <div class="threshold-top">
@@ -893,7 +893,7 @@
                         <span class="threshold-arrow" aria-hidden="true">&rarr;</span>
                         <span class="threshold-next">Про</span>
                       </div>
-                      <strong>30 <small>баллов</small></strong>
+                      <strong>300 <small>баллов</small></strong>
                     </div>
                     <div class="threshold">
                       <div class="threshold-top">
@@ -901,7 +901,7 @@
                         <span class="threshold-arrow" aria-hidden="true">&rarr;</span>
                         <span class="threshold-next">Про+</span>
                       </div>
-                      <strong>40 <small>баллов</small></strong>
+                      <strong>400 <small>баллов</small></strong>
                     </div>
                     <div class="threshold">
                       <div class="threshold-top">
@@ -909,7 +909,7 @@
                         <span class="threshold-arrow" aria-hidden="true">&rarr;</span>
                         <span class="threshold-next">Легенда</span>
                       </div>
-                      <strong>50 <small>баллов</small></strong>
+                      <strong>500 <small>баллов</small></strong>
                     </div>
                     <div class="threshold">
                       <div class="threshold-top">
@@ -917,7 +917,7 @@
                         <span class="threshold-arrow" aria-hidden="true">&rarr;</span>
                         <span class="threshold-next">Легенда+</span>
                       </div>
-                      <strong>60 <small>баллов</small></strong>
+                      <strong>600 <small>баллов</small></strong>
                     </div>
                   </div>
                   <p class="threshold-note">Баллы обнуляются после каждого повышения статуса.</p>
@@ -1070,7 +1070,7 @@
                   <span class="faq-chevron" aria-hidden="true"></span>
                 </summary>
                 <div class="faq-answer">
-                  <p>Микоин - ивентовая игровая валюта сервера. Она используется в рамках ивентов и активности сообщества. Потратить микоины можно в <a href="shop.html">магазине приватов</a>.</p>
+                  <p>Микоин - внутриигровая валюта сервера Minox. Её начисляют за ивенты и продажу ресурсов скупщику (/sell); ивенты идут нечасто, поэтому основной заработок - продажа ресурсов. Купить микоины за реальные деньги нельзя. Потратить микоины можно в <a href="shop.html">магазине приватов</a>.</p>
                 </div>
               </details>
               <details class="faq-item">
@@ -1677,6 +1677,10 @@
             <span class="changelog-version">2.6</span>
             <div><strong>Статусы, баны и новые цены</strong><p>Нарушения из списка теперь наказываются банами. Добавлены статусы Легенда и Легенда+ с командами /speed и /flyspeed, пороги повышения увеличены на 5 баллов. Головы игроков загружаются через ely.by, за ивенты выдаётся приват 16 радиуса, а цены в магазине снижены; метка «Хит» убрана.</p></div>
           </li>
+          <li class="changelog-item">
+            <span class="changelog-version">2.7</span>
+            <div><strong>Локализация и баланс магазина</strong><p>Магазин CustomShop полностью переведён на русский, у спавнеров убрана продажа — их можно только купить. Цены приватов за микоины сбалансированы с экономикой основного сервера: 2 микоина за защищённый блок, около 2 000 микоинов за 1000 блоков, от 580 до 132 000 микоинов; апгрейд с зачётом 70% сохранён. Учтено, что ивенты идут нечасто: основной заработок микоинов — продажа ресурсов скупщику (/sell). Из карточек и окна привата убраны английские технические подписи.</p></div>
+          </li>
         </ol>
       </div>
     </div>
@@ -1728,8 +1732,8 @@
   </button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/games.js?v=4.0"></script>
-  <script src="assets/app.js?v=4.0"></script>
-  <script src="assets/winter.js?v=4.0"></script>
+  <script src="assets/games.js?v=4.1"></script>
+  <script src="assets/app.js?v=4.1"></script>
+  <script src="assets/winter.js?v=4.1"></script>
 </body>
 </html>

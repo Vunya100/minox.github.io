@@ -21,6 +21,7 @@
       area: Number(data.area),
       alias: data.alias,
       type: data.type,
+      typeName: data.typeName || data.type,
       ore: data.ore,
       name: data.name,
       blurb: data.blurb,
@@ -127,7 +128,7 @@
         + badge
         + '<div class="shop-card-head">'
         + '<span class="shop-ore">' + oreIcon() + '</span>'
-        + '<div><h3>' + product.name + '</h3><p class="shop-card-sub">ProtectionStones · alias ' + product.alias + '</p></div>'
+        + '<div><h3>' + product.name + '</h3><p class="shop-card-sub">Приват ProtectionStones · радиус ' + product.radius + '</p></div>'
         + '</div>'
         + '<div class="shop-metrics">'
         + '<div class="shop-metric"><span>Радиус</span><strong>' + product.radius + ' блоков</strong></div>'
@@ -135,7 +136,7 @@
         + '</div>'
         + '<p class="shop-card-blurb">' + product.blurb + '</p>'
         + '<div class="shop-price"><strong>' + format(product.price) + '</strong><span>микоинов</span></div>'
-        + '<p class="shop-value">≈ ' + perThousand(product) + ' за 1000 блоков</p>'
+        + '<p class="shop-value">≈ ' + format(perThousand(product)) + ' за 1000 блоков</p>'
         + '<button class="btn btn-primary btn-small" type="button" data-buy="' + product.radius + '" aria-label="Подробнее о привате «' + product.name + '»">Подробнее</button>'
         + '</article>';
     }).join('');
@@ -188,7 +189,7 @@
       title.textContent = product.name;
     }
     if (sub) {
-      sub.textContent = 'ProtectionStones · alias ' + product.alias + ' · ' + product.type;
+      sub.textContent = 'Приват ProtectionStones · ' + product.typeName + ' · радиус ' + product.radius + ' блоков';
     }
     if (ore) {
       ore.style.color = product.ore;
@@ -201,13 +202,16 @@
       facts.innerHTML = ''
         + '<li>Радиус защиты: <strong>' + product.radius + ' блоков</strong></li>'
         + '<li>Зона: <strong>' + product.side + ' × ' + product.side + '</strong> (' + format(product.area) + ' блоков)</li>'
-        + '<li>Цена за 1000 блоков: <strong>' + perThousand(product) + ' микоинов</strong></li>'
+        + '<li>Цена за 1000 блоков: <strong>' + format(perThousand(product)) + ' микоинов</strong></li>'
         + '<li>Апгрейд с меньшего радиуса: <strong>' + (upgrade === null ? '—' : format(upgrade) + ' микоинов (зачёт ' + format(credit) + ')') + '</strong></li>';
     }
     if (note) {
+      const next = products[index + 1] || null;
       note.textContent = previous
         ? 'При апгрейде с радиуса ' + previous.radius + ' зачитывается ' + format(credit) + ' микоинов (70% от ' + format(previous.price) + '). Доплата — ' + format(upgrade) + ' микоинов.'
-        : 'Стартовый приват. Следующий шаг — радиус 16 за 35 микоинов.';
+        : (next
+          ? 'Стартовый приват. Следующий шаг — радиус ' + next.radius + ' за ' + format(next.price) + ' микоинов.'
+          : 'Стартовый приват.');
     }
   }
 
@@ -281,7 +285,7 @@
     if (!input || !result) {
       return;
     }
-    const budget = Math.max(0, Math.min(100000, Number(input.value) || 0));
+    const budget = Math.max(0, Math.min(200000, Number(input.value) || 0));
     const affordable = products.filter((product) => product.price <= budget);
     const best = affordable[affordable.length - 1];
     const next = products.find((product) => product.price > budget);

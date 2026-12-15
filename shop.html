@@ -12,8 +12,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=4.0">
-  <link rel="stylesheet" href="assets/shop.css?v=4.0">
+  <link rel="stylesheet" href="assets/style.css?v=4.1">
+  <link rel="stylesheet" href="assets/shop.css?v=4.1">
   <script>document.documentElement.classList.add('js');</script>
   <script>
     try {
@@ -119,7 +119,7 @@
         <h1 class="shop-title" id="shopTitle">Магазин приватов <span class="text-grad">за микоины</span></h1>
         <p class="shop-lead">
           Восемь приватов ProtectionStones - от компактного дома до территории под мегапроект.
-          Цена зависит только от площади защиты, а при апгрейде 70% стоимости текущего привата идёт в зачёт.
+          Цена зависит только от площади защиты: около 2 000 микоинов за 1000 блоков, а при апгрейде 70% стоимости текущего привата идёт в зачёт.
         </p>
         <div class="shop-actions">
           <a class="btn btn-primary" href="#catalog">Смотреть приваты</a>
@@ -142,7 +142,7 @@
           </div>
           <div class="shop-stat">
             <dt>Курс</dt>
-            <dd>≈40 <small>блоков за микоин</small></dd>
+            <dd>≈2 000 <small>микоинов за 1000 блоков</small></dd>
           </div>
         </dl>
       </div>
@@ -209,7 +209,7 @@
               <div class="shop-budget-row">
                 <label class="shop-field">
                   <span>Бюджет, микоины</span>
-                  <input id="budgetInput" name="budget" type="number" min="0" max="100000" step="5" inputmode="numeric" value="105">
+                  <input id="budgetInput" name="budget" type="number" min="0" max="200000" step="10" inputmode="numeric" value="2180">
                 </label>
                 <button class="btn btn-primary" type="submit">Подобрать</button>
               </div>
@@ -231,13 +231,13 @@
         <div class="econ-grid">
           <article class="econ-card reveal">
             <span class="econ-index">01</span>
-            <h3>Микоины за ивенты</h3>
-            <p>Валюту выдают за участие в ивентах и активность сообщества. Купить микоины за деньги нельзя.</p>
+            <h3>Микоины сервера</h3>
+            <p>Микоин - внутриигровая валюта Minox. Ивенты идут нечасто, поэтому основной способ заработка - продажа ресурсов скупщику (/sell); ивенты дают дополнительный доход. Купить микоины за реальные деньги нельзя.</p>
           </article>
           <article class="econ-card reveal">
             <span class="econ-index">02</span>
             <h3>Цена по площади</h3>
-            <p>Ориентир - около 25 микоинов за 1000 защищённых блоков. Поэтому большой приват стоит дороже, но остаётся предсказуемым.</p>
+            <p>Ориентир - 2 микоина за защищённый блок, то есть около 2 000 микоинов за 1000 блоков. Это сопоставимо с ценой камня (2 микоина) в магазине сервера, поэтому цена растёт вместе с площадью и остаётся предсказуемой.</p>
           </article>
           <article class="econ-card reveal">
             <span class="econ-index">03</span>
@@ -269,77 +269,77 @@
                 </tr>
               </thead>
               <tbody>
-                <tr data-radius="8" data-price="8" data-side="17" data-area="289" data-alias="8" data-type="COAL_ORE" data-ore="#9aa6b8" data-name="Угольный приват" data-blurb="Первый приват для дома, сундуков и небольшой фермы." data-badge="Старт">
+                <tr data-radius="8" data-price="580" data-side="17" data-area="289" data-alias="8" data-type="COAL_ORE" data-type-name="Угольная руда" data-ore="#9aa6b8" data-name="Угольный приват" data-blurb="Первый приват для дома, сундуков и небольшой фермы." data-badge="Старт">
                   <td data-label="Приват"><span class="shop-table-name"><i class="shop-ore-dot ore-coal" aria-hidden="true"></i>Угольный приват</span></td>
-                  <td data-label="Радиус">8 блоков</td>
+                  <td data-label="Радиус">80 блоков</td>
                   <td data-label="Зона">17 × 17</td>
-                  <td data-label="Цена"><strong class="shop-table-price">8</strong> <span>микоинов</span></td>
-                  <td data-label="За 1000 блоков">28</td>
+                  <td data-label="Цена"><strong class="shop-table-price">580</strong> <span>микоинов</span></td>
+                  <td data-label="За 1000 блоков">2 007</td>
                   <td data-label="Апгрейд с меньшего">—</td>
                 </tr>
-                <tr data-radius="16" data-price="27" data-side="33" data-area="1089" data-alias="16" data-type="IRON_ORE" data-ore="#d8c3a5" data-name="Железный приват" data-blurb="Дом с двором, мастерской и первыми автоматическими фермами." data-badge="">
+                <tr data-radius="16" data-price="2180" data-side="33" data-area="1089" data-alias="16" data-type="IRON_ORE" data-type-name="Железная руда" data-ore="#d8c3a5" data-name="Железный приват" data-blurb="Дом с двором, мастерской и первыми автоматическими фермами." data-badge="">
                   <td data-label="Приват"><span class="shop-table-name"><i class="shop-ore-dot ore-iron" aria-hidden="true"></i>Железный приват</span></td>
-                  <td data-label="Радиус">16 блоков</td>
+                  <td data-label="Радиус">160 блоков</td>
                   <td data-label="Зона">33 × 33</td>
-                  <td data-label="Цена"><strong class="shop-table-price">27</strong> <span>микоинов</span></td>
-                  <td data-label="За 1000 блоков">25</td>
-                  <td data-label="Апгрейд с меньшего">21</td>
+                  <td data-label="Цена"><strong class="shop-table-price">2 180</strong> <span>микоинов</span></td>
+                  <td data-label="За 1000 блоков">2 002</td>
+                  <td data-label="Апгрейд с меньшего">1 774</td>
                 </tr>
-                <tr data-radius="24" data-price="60" data-side="49" data-area="2401" data-alias="24" data-type="GOLD_ORE" data-ore="#ffd45e" data-name="Золотой приват" data-blurb="База с фермами, складами и запасом места под расширение." data-badge="">
+                <tr data-radius="24" data-price="4800" data-side="49" data-area="2401" data-alias="24" data-type="GOLD_ORE" data-type-name="Золотая руда" data-ore="#ffd45e" data-name="Золотой приват" data-blurb="База с фермами, складами и запасом места под расширение." data-badge="">
                   <td data-label="Приват"><span class="shop-table-name"><i class="shop-ore-dot ore-gold" aria-hidden="true"></i>Золотой приват</span></td>
-                  <td data-label="Радиус">24 блока</td>
+                  <td data-label="Радиус">240 блока</td>
                   <td data-label="Зона">49 × 49</td>
-                  <td data-label="Цена"><strong class="shop-table-price">60</strong> <span>микоинов</span></td>
-                  <td data-label="За 1000 блоков">25</td>
-                  <td data-label="Апгрейд с меньшего">41</td>
+                  <td data-label="Цена"><strong class="shop-table-price">4 800</strong> <span>микоинов</span></td>
+                  <td data-label="За 1000 блоков">1 999</td>
+                  <td data-label="Апгрейд с меньшего">3 274</td>
                 </tr>
-                <tr data-radius="32" data-price="105" data-side="65" data-area="4225" data-alias="32" data-type="REDSTONE_ORE" data-ore="#ff6b6b" data-name="Редстоуновый приват" data-blurb="Просторная база для компании, механизмов и общих проектов." data-badge="">
+                <tr data-radius="32" data-price="8450" data-side="65" data-area="4225" data-alias="32" data-type="REDSTONE_ORE" data-type-name="Редстоуновая руда" data-ore="#ff6b6b" data-name="Редстоуновый приват" data-blurb="Просторная база для компании, механизмов и общих проектов." data-badge="">
                   <td data-label="Приват"><span class="shop-table-name"><i class="shop-ore-dot ore-redstone" aria-hidden="true"></i>Редстоуновый приват</span></td>
-                  <td data-label="Радиус">32 блока</td>
+                  <td data-label="Радиус">320 блока</td>
                   <td data-label="Зона">65 × 65</td>
-                  <td data-label="Цена"><strong class="shop-table-price">105</strong> <span>микоинов</span></td>
-                  <td data-label="За 1000 блоков">25</td>
-                  <td data-label="Апгрейд с меньшего">63</td>
+                  <td data-label="Цена"><strong class="shop-table-price">8 450</strong> <span>микоинов</span></td>
+                  <td data-label="За 1000 блоков">2 000</td>
+                  <td data-label="Апгрейд с меньшего">5 090</td>
                 </tr>
-                <tr data-radius="48" data-price="235" data-side="97" data-area="9409" data-alias="48" data-type="LAPIS_ORE" data-ore="#5b8cff" data-name="Лазуритовый приват" data-blurb="Поселение с несколькими постройками, дорогами и фермами." data-badge="">
+                <tr data-radius="48" data-price="18800" data-side="97" data-area="9409" data-alias="48" data-type="LAPIS_ORE" data-type-name="Лазуритовая руда" data-ore="#5b8cff" data-name="Лазуритовый приват" data-blurb="Поселение с несколькими постройками, дорогами и фермами." data-badge="">
                   <td data-label="Приват"><span class="shop-table-name"><i class="shop-ore-dot ore-lapis" aria-hidden="true"></i>Лазуритовый приват</span></td>
-                  <td data-label="Радиус">48 блоков</td>
+                  <td data-label="Радиус">480 блоков</td>
                   <td data-label="Зона">97 × 97</td>
-                  <td data-label="Цена"><strong class="shop-table-price">235</strong> <span>микоинов</span></td>
-                  <td data-label="За 1000 блоков">25</td>
-                  <td data-label="Апгрейд с меньшего">161</td>
+                  <td data-label="Цена"><strong class="shop-table-price">18 800</strong> <span>микоинов</span></td>
+                  <td data-label="За 1000 блоков">1 998</td>
+                  <td data-label="Апгрейд с меньшего">12 885</td>
                 </tr>
-                <tr data-radius="64" data-price="415" data-side="129" data-area="16641" data-alias="64" data-type="EMERALD_ORE" data-ore="#3ddc97" data-name="Изумрудный приват" data-blurb="Большая территория под долгий проект или базу с друзьями." data-badge="">
+                <tr data-radius="64" data-price="33300" data-side="129" data-area="16641" data-alias="64" data-type="EMERALD_ORE" data-type-name="Изумрудная руда" data-ore="#3ddc97" data-name="Изумрудный приват" data-blurb="Большая территория под долгий проект или базу с друзьями." data-badge="">
                   <td data-label="Приват"><span class="shop-table-name"><i class="shop-ore-dot ore-emerald" aria-hidden="true"></i>Изумрудный приват</span></td>
-                  <td data-label="Радиус">64 блока</td>
+                  <td data-label="Радиус">640 блока</td>
                   <td data-label="Зона">129 × 129</td>
-                  <td data-label="Цена"><strong class="shop-table-price">415</strong> <span>микоинов</span></td>
-                  <td data-label="За 1000 блоков">25</td>
-                  <td data-label="Апгрейд с меньшего">250</td>
+                  <td data-label="Цена"><strong class="shop-table-price">33 300</strong> <span>микоинов</span></td>
+                  <td data-label="За 1000 блоков">2 001</td>
+                  <td data-label="Апгрейд с меньшего">20 140</td>
                 </tr>
-                <tr data-radius="96" data-price="930" data-side="193" data-area="37249" data-alias="96" data-type="DIAMOND_ORE" data-ore="#6fe6ff" data-name="Алмазный приват" data-blurb="Крупная база, общественная зона или городок на несколько игроков." data-badge="">
+                <tr data-radius="96" data-price="74500" data-side="193" data-area="37249" data-alias="96" data-type="DIAMOND_ORE" data-type-name="Алмазная руда" data-ore="#6fe6ff" data-name="Алмазный приват" data-blurb="Крупная база, общественная зона или городок на несколько игроков." data-badge="">
                   <td data-label="Приват"><span class="shop-table-name"><i class="shop-ore-dot ore-diamond" aria-hidden="true"></i>Алмазный приват</span></td>
-                  <td data-label="Радиус">96 блоков</td>
+                  <td data-label="Радиус">960 блоков</td>
                   <td data-label="Зона">193 × 193</td>
-                  <td data-label="Цена"><strong class="shop-table-price">930</strong> <span>микоинов</span></td>
-                  <td data-label="За 1000 блоков">25</td>
-                  <td data-label="Апгрейд с меньшего">639</td>
+                  <td data-label="Цена"><strong class="shop-table-price">74 500</strong> <span>микоинов</span></td>
+                  <td data-label="За 1000 блоков">2 000</td>
+                  <td data-label="Апгрейд с меньшего">51 190</td>
                 </tr>
-                <tr data-radius="128" data-price="1650" data-side="257" data-area="66049" data-alias="128" data-type="NETHERITE_BLOCK" data-ore="#b18bc4" data-name="Незеритовый приват" data-blurb="Максимальный приват под мегапроект, который не помещается больше никуда." data-badge="Максимум">
+                <tr data-radius="128" data-price="132000" data-side="257" data-area="66049" data-alias="128" data-type="NETHERITE_BLOCK" data-type-name="Незеритовый блок" data-ore="#b18bc4" data-name="Незеритовый приват" data-blurb="Максимальный приват под мегапроект, который не помещается больше никуда." data-badge="Максимум">
                   <td data-label="Приват"><span class="shop-table-name"><i class="shop-ore-dot ore-netherite" aria-hidden="true"></i>Незеритовый приват</span></td>
-                  <td data-label="Радиус">128 блоков</td>
+                  <td data-label="Радиус">1280 блоков</td>
                   <td data-label="Зона">257 × 257</td>
-                  <td data-label="Цена"><strong class="shop-table-price">1 650</strong> <span>микоинов</span></td>
-                  <td data-label="За 1000 блоков">25</td>
-                  <td data-label="Апгрейд с меньшего">999</td>
+                  <td data-label="Цена"><strong class="shop-table-price">132 000</strong> <span>микоинов</span></td>
+                  <td data-label="За 1000 блоков">1 999</td>
+                  <td data-label="Апгрейд с меньшего">79 850</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="table-note">Цена за 1000 блоков держится в диапазоне 24–28 микоинов. Апгрейд считается от предыдущего радиуса: 70% стоимости старого привата идёт в зачёт, поэтому доплата ниже полной цены.</p>
+          <p class="table-note">Цена за 1000 блоков держится около 2 000 микоинов (1 998–2 007): в основе 2 микоина за защищённый блок, как у камня в магазине сервера. Апгрейд считается от предыдущего радиуса: 70% стоимости старого привата идёт в зачёт, поэтому доплата ниже полной цены.</p>
         </div>
 
-        <div class="value-chart reveal" id="valueChart" role="img" aria-label="Столбчатая диаграмма цен приватов: от 8 микоинов за радиус 8 до 1 650 микоинов за радиус 128"></div>
+        <div class="value-chart reveal" id="valueChart" role="img" aria-label="Столбчатая диаграмма цен приватов: от 580 микоинов за радиус 8 до 132 000 микоинов за радиус 128"></div>
         <p class="value-chart-caption">Высота столбца пропорциональна цене. Точные суммы - в таблице выше.</p>
       </div>
     </section>
@@ -349,7 +349,7 @@
         <div class="section-head reveal">
           <p class="eyebrow">Порядок</p>
           <h2 id="shopHowTitle">Как проходит покупка</h2>
-          <p>Микоины начисляются за ивенты и активность. Купить их за реальные деньги нельзя, а сайт ничего не списывает сам.</p>
+          <p>Микоины - внутриигровая валюта Minox: их получают за продажу ресурсов скупщику и ивенты. Купить их за реальные деньги нельзя, а сайт ничего не списывает сам.</p>
         </div>
 
         <ol class="shop-steps">
@@ -517,8 +517,8 @@
   </button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/app.js?v=4.0"></script>
-  <script src="assets/shop.js?v=4.0"></script>
-  <script src="assets/winter.js?v=4.0"></script>
+  <script src="assets/app.js?v=4.1"></script>
+  <script src="assets/shop.js?v=4.1"></script>
+  <script src="assets/winter.js?v=4.1"></script>
 </body>
 </html>
